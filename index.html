@@ -157,7 +157,7 @@ try{const s=localStorage.getItem(K);if(s)db=JSON.parse(s);else{const o=JSON.pars
 let SES=null;try{SES=sessionStorage.getItem('shopsess')}catch(e){}
 let Q=[],DIRTY=0;try{Q=JSON.parse(localStorage.getItem('shopq')||'[]');DIRTY=+localStorage.getItem('shopd')||0}catch(e){}
 const saveQ=()=>{try{localStorage.setItem('shopq',JSON.stringify(Q));localStorage.setItem('shopd',DIRTY)}catch(e){}};
-const APP_VER='2026-11-30.2';
+const APP_VER='2026-11-30.3';
 let CB=null,cT=null,CSYNC=0,cDirty=0,CERR=0,cWarned=0,FORCEM=0;
 function loadCB(){try{CB=JSON.parse(localStorage.getItem('shopcb')||'null')}catch(e){}if(!CB)CB={init:0,since:0,rec:{},st:{}}}
 function saveCB(){try{localStorage.setItem('shopcb',JSON.stringify(CB))}catch(e){}}
@@ -1170,8 +1170,8 @@ async function testSync(){
 }
 
 /* قاعدة البيانات السحابية الكاملة */
-const COLS=['items','pt','inv','cash','att','pj','xl','cl'];
-const CLBL={items:'أصناف',pt:'عملاء وموردين',inv:'فواتير',cash:'حركات خزينة',att:'تسجيلات حضور',pj:'مشروعات'};
+const COLS=['items','pt','inv','cash','att','pj','xl','cl','rj','pd'];
+const CLBL={items:'أصناف',pt:'عملاء وموردين',inv:'فواتير',cash:'حركات خزينة',att:'تسجيلات حضور',pj:'مشروعات',rj:'صيانة الهاتف',pd:'مديونيات الموردين (صيانة)'};
 const saveLocal=()=>{try{localStorage.setItem(K,JSON.stringify(db))}catch(e){}};
 function h53(str){let a=0xdeadbeef^str.length,b=0x41c6ce57;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36)}
 const ns=()=>srvMode()?S().br.id:(((S().br.ns||'main')+'').trim()||'main');
@@ -1243,7 +1243,7 @@ function cloudApply(r){
 function afterSync(){
   if(!logged()){render();return}
   const a=document.activeElement;
-  if((!a||!['INPUT','SELECT','TEXTAREA'].includes(a.tagName))&&['home','inv','cash','c','s','items','low','rpt','proj','att','cnt'].includes(tab))render();
+  if((!a||!['INPUT','SELECT','TEXTAREA'].includes(a.tagName))&&['home','inv','cash','c','s','items','low','rpt','proj','att','cnt','ph'].includes(tab))render();
   else{bellUI();netUI()}
 }
 function schedCloud(){const b=S().br;if(!b||!(b.cloud||srvMode())||!CB||!CB.init)return;cDirty=1;cloudUI();clearTimeout(cT);cT=setTimeout(()=>cloudSync(),2500)}
