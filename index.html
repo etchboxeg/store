@@ -157,7 +157,7 @@ try{const s=localStorage.getItem(K);if(s)db=JSON.parse(s);else{const o=JSON.pars
 let SES=null;try{SES=sessionStorage.getItem('shopsess')}catch(e){}
 let Q=[],DIRTY=0;try{Q=JSON.parse(localStorage.getItem('shopq')||'[]');DIRTY=+localStorage.getItem('shopd')||0}catch(e){}
 const saveQ=()=>{try{localStorage.setItem('shopq',JSON.stringify(Q));localStorage.setItem('shopd',DIRTY)}catch(e){}};
-const APP_VER='2026-11-30.3';
+const APP_VER='2026-11-30.5';
 let CB=null,cT=null,CSYNC=0,cDirty=0,CERR=0,cWarned=0,FORCEM=0;
 function loadCB(){try{CB=JSON.parse(localStorage.getItem('shopcb')||'null')}catch(e){}if(!CB)CB={init:0,since:0,rec:{},st:{}}}
 function saveCB(){try{localStorage.setItem('shopcb',JSON.stringify(CB))}catch(e){}}
@@ -193,12 +193,12 @@ function initDb(){
   try{localStorage.setItem(K,JSON.stringify(db))}catch(e){}
 }
 initDb();
-let ED=null,tab='home',cart={s:[],b:[],x:[],p:[]},ws=0,pli=0,q='',pk=null,stm=null,pt0='c',iq='',it='',rp='sales',gb='i',d1='',d2='',mi='',ce='',cl=40,xe='',hz=false,cnq='',cnz=false,cfl='',cfz=false,rjf='all',rjq='',rje='',rjd='',rjs='',rjr='',ivm='cur',imv='',imf='',imd1='',imd2='';
+let ED=null,tab='home',cart={s:[],b:[],x:[],p:[]},ws=0,pli=0,q='',pk=null,stm=null,sp='',spe='',pt0='c',iq='',it='',rp='sales',gb='i',d1='',d2='',mi='',ce='',cl=40,xe='',hz=false,cnq='',cnz=false,cfl='',cfz=false,rjf='all',rjq='',rje='',rjd='',rjs='',rjr='',ivm='cur',imv='',imf='',imd1='',imd2='';
 const conf=k=>{if(pk===k){pk=null;return true}pk=k;render();return false};
 const dl=k=>pk===k?'تأكيد؟':'حذف';
 function toast(x){const t=$('#toast');t.textContent=x;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
 const T={home:['الرئيسية',vHome],sell:['فاتورة بيع',()=>vDoc('s')],buy:['فاتورة شراء',()=>vDoc('b')],items:['الأصناف والمخازن',vItems],c:['العملاء',()=>vPt('c')],s:['الموردين',()=>vPt('s')],cash:['الخزينة',vCash],ph:['صيانة الهاتف',vPh],inv:['أرشيف الفواتير',vInv],rpt:['التقارير',vRpt],att:['الحضور والانصراف',vAtt],users:['المستخدمون والفروع',vUsers],proj:['المشروعات',vProj],low:['الأصناف الناقصة',vLow],cnt:['جرد المخزون',vCnt],net:['الفروع والبحث',vNet],set:['الإعدادات',vSet]};
-function go(t){if(ED&&t!==(ED.t==='s'?'sell':'buy')){cart[ED.t]=[];ED=null}tab=t;stm=null;pk=null;ce='';xe='';rje='';rjd='';rjs='';rjr='';ivm='cur';imv='';render();window.scrollTo(0,0)}
+function go(t){if(ED&&t!==(ED.t==='s'?'sell':'buy')){cart[ED.t]=[];ED=null}tab=t;stm=null;sp='';spe='';pk=null;ce='';xe='';rje='';rjd='';rjs='';rjr='';ivm='cur';imv='';render();window.scrollTo(0,0)}
 function render(){
   const ok=logged();$('header').style.display=ok?'':'none';document.body.classList.toggle('auth',!ok);
   if(!ok){$('#main').innerHTML=vLogin();$('#ntf').style.display='none';$('#pjp').style.display='none';return}
@@ -634,18 +634,39 @@ function jDel(id){
 }
 function vPt(t){
   const l=db.pt.filter(p=>p.t===t),nm=t==='c'?'عميل':'مورد';
-  return `<div class="panel"><h3>إضافة ${nm}</h3><div class="grid"><input id="an" placeholder="الاسم"><input id="ap" placeholder="الهاتف"><input id="ao" type="number" placeholder="رصيد افتتاحي"></div><button class="btn" onclick="addPt('${t}')">حفظ</button></div>
-  <div class="panel"><h3>${t==='c'?'حسابات العملاء (المستحق لك)':'حسابات الموردين (المستحق لهم)'}</h3>${l.length?`<div class="sc"><table><tr><th>الاسم</th><th>الهاتف</th><th>الرصيد</th><th></th></tr>${opts(l,p=>`<tr><td>${esc(p.n)}</td><td>${esc(p.ph)}</td><td>${m(bal(p))}</td><td><button class="btn s g" onclick="stm='${p.id}';render()">كشف حساب</button> ${can('pt_del')?`<button class="btn s d" onclick="delPt('${p.id}')">${dl(p.id)}</button>`:''}</td></tr>`)}<tr><th>الإجمالي</th><th></th><th>${m(l.reduce((a,p)=>a+bal(p),0))}</th><th></th></tr></table></div>`:'<div class="empty">لا يوجد حسابات بعد.</div>'}</div>${stm?stmt(stm):''}`;
+  return `${t==='s'?spPanel():''}<div class="panel"><h3>إضافة ${nm}</h3><div class="grid"><input id="an" placeholder="الاسم"><input id="ap" placeholder="الهاتف"><input id="ao" type="number" placeholder="رصيد افتتاحي"></div><button class="btn" onclick="addPt('${t}')">حفظ</button></div>
+  <div class="panel"><h3>${t==='c'?'حسابات العملاء (المستحق لك)':'حسابات الموردين (المستحق لهم)'}</h3>${l.length?`<div class="sc"><table><tr><th>الاسم</th><th>الهاتف</th><th>الرصيد</th><th></th></tr>${opts(l,p=>`<tr><td>${esc(p.n)}</td><td>${esc(p.ph)}</td><td>${m(bal(p))}</td><td style="white-space:nowrap">${t==='s'&&can('cash')?`<button class="btn s" onclick="sp='${p.id}';spe='';render();window.scrollTo(0,0)">سداد</button> `:''}<button class="btn s g" onclick="stm='${p.id}';render()">كشف حساب</button> ${can('pt_del')?`<button class="btn s d" onclick="delPt('${p.id}')">${dl(p.id)}</button>`:''}</td></tr>`)}<tr><th>الإجمالي</th><th></th><th>${m(l.reduce((a,p)=>a+bal(p),0))}</th><th></th></tr></table></div>`:'<div class="empty">لا يوجد حسابات بعد.</div>'}</div>${stm?stmt(stm):''}`;
 }
 function addPt(t){const n=V('an').trim();if(!n)return toast('اكتب الاسم');db.pt.push({id:uid(),t,n,ph:V('ap'),o:+V('ao')||0});sv();toast('تم الحفظ');render()}
 function delPt(id){if(!(can('pt_del')))return toast(NOP);if(!conf(id))return;db.pt=db.pt.filter(p=>p.id!==id);sv();render()}
+function spPanel(){
+  const P=sp?db.pt.find(x=>x.id===sp&&x.t==='s'):null;if(!P)return '';
+  const E=spe?db.cash.find(c=>c.id===spe&&c.k==='p'&&!c.v&&c.pt===sp):null;
+  return `<div class="panel"><h3>${E?'تعديل سداد':'سداد للمورد'}: ${esc(P.n)}</h3><p>المستحق للمورد حالياً: <b>${m(bal(P))}</b>${E?' <small>(بعد خصم هذه الدفعة)</small>':''}</p><div class="grid"><input id="spa" type="number" min="0" step="any" placeholder="المبلغ" value="${E?E.a:''}"><select id="spm" title="طريقة الدفع">${pmo(E&&E.m)}</select><input id="spn" placeholder="ملاحظة (اختياري)" value="${E?esc(E.note||''):''}"></div><button class="btn" onclick="saveSp()">${E?'حفظ التعديل':'تسجيل السداد'}</button> <button class="btn g" onclick="sp='';spe='';render()">إلغاء</button></div>`;
+}
+function saveSp(){
+  const P=db.pt.find(x=>x.id===sp&&x.t==='s');if(!P)return;
+  const a=+V('spa')||0;if(a<=0)return toast('اكتب المبلغ');
+  const M=V('spm')||'cash',note=V('spn').trim();
+  if(spe){
+    if(!can('cash_edit'))return toast(NOP);
+    const c=db.cash.find(x=>x.id===spe&&x.k==='p'&&!x.v);
+    if(!c){spe='';sp='';render();return toast('الحركة غير موجودة')}
+    Object.assign(c,{a,m:M,note,edited:Date.now()});
+    spe='';sp='';sv();toast('تم حفظ التعديل');render();return;
+  }
+  if(!can('cash'))return toast(NOP);
+  db.cash.push({id:uid(),date:new Date().toISOString(),k:'p',a,in:false,m:M,pt:sp,note});
+  sp='';sv();toast('تم تسجيل السداد في حركات الخزينة');render();
+}
 function stmt(id){
   const p=db.pt.find(x=>x.id===id);if(!p)return '';
   const R=[];db.inv.filter(v=>v.pt===id).forEach(v=>R.push({d:v.date,x:(v.type==='s'?'فاتورة بيع ':'فاتورة شراء ')+f(v.no),a:v.tot-v.paid}));
-  db.cash.filter(c=>c.pt===id).forEach(c=>R.push({d:c.date,x:c.k==='r'?'سند قبض':'سند دفع',a:-c.a}));
+  db.cash.filter(c=>c.pt===id).forEach(c=>R.push({d:c.date,x:c.k==='r'?'سند قبض':'سند دفع — '+PMN[c.m||'cash']+(c.note?' — '+esc(c.note):'')+(c.edited?' (معدّل)':''),a:-c.a,cid:p.t==='s'&&c.k==='p'&&!c.v?c.id:''}));
   (db.pd||[]).filter(d=>d.pt===id).forEach(d=>R.push({d:d.date,x:d.note,a:d.a}));
-  R.sort((a,b)=>a.d<b.d?-1:1);let b=+p.o||0;
-  return `<div class="panel"><h3>كشف حساب: ${esc(p.n)}</h3><div class="sc"><table><tr><th>التاريخ</th><th>البيان</th><th>الحركة</th><th>الرصيد</th></tr><tr><td></td><td>رصيد افتتاحي</td><td></td><td>${f(b)}</td></tr>${opts(R,r=>{b+=r.a;return `<tr><td>${dt(r.d)}</td><td>${r.x}</td><td>${f(r.a)}</td><td>${f(b)}</td></tr>`})}</table></div></div>`;
+  R.sort((a,b)=>a.d<b.d?-1:1);let b=+p.o||0;const sx=p.t==='s';
+  const ac=r=>r.cid?`${can('cash_edit')?`<button class="btn s g" onclick="sp='${p.id}';spe='${r.cid}';render();window.scrollTo(0,0)">تعديل</button> `:''}${can('cash_del')?`<button class="btn s d" onclick="delCash('${r.cid}')">${dl('c'+r.cid)}</button>`:''}`:'';
+  return `<div class="panel"><h3>كشف حساب: ${esc(p.n)}</h3><div class="sc"><table><tr><th>التاريخ</th><th>البيان</th><th>الحركة</th><th>الرصيد</th>${sx?'<th></th>':''}</tr><tr><td></td><td>رصيد افتتاحي</td><td></td><td>${f(b)}</td>${sx?'<td></td>':''}</tr>${opts(R,r=>{b+=r.a;return `<tr><td>${dt(r.d)}</td><td>${r.x}</td><td>${f(r.a)}</td><td>${f(b)}</td>${sx?`<td style="white-space:nowrap">${ac(r)}</td>`:''}</tr>`})}</table></div></div>`;
 }
 /* الخزينة */
 function vCash(){
@@ -678,7 +699,7 @@ function delCash(id){
   if(!can('cash_del'))return toast(NOP);
   if(!conf('c'+id))return;
   const c=db.cash.find(x=>x.id===id);if(!c||c.v)return;
-  db.cash=db.cash.filter(x=>x.id!==id);if(ce===id)ce='';sv();toast('تم حذف الحركة');render();
+  db.cash=db.cash.filter(x=>x.id!==id);if(ce===id)ce='';if(spe===id){spe='';sp=''}sv();toast('تم حذف الحركة');render();
 }
 /* الأرشيف */
 const ivMonth=v=>ymd(new Date(v.date)).slice(0,7);
@@ -1155,7 +1176,7 @@ function restDb(base,token){
         },
         async get(){const r=await api('GET','/api/transfer/'+id);return{exists:!!r.t,data:()=>r.t}},
         async update(d){
-          const k=d.status==='received'?'receive':d.status==='cancelled'?'cancel':null;if(!k)return;
+          const k={received:'receive',cancelled:'cancel',rejected:'reject',sent:'unreceive'}[d.status]||null;if(!k)return;
           try{const r=await api('POST','/api/transfer/'+id+'/'+k,{by:S().br.id});put('transfers',r.t)}
           catch(e){if(e.body&&e.body.t)put('transfers',e.body.t);throw e}
         }
