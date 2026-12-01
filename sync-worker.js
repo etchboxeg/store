@@ -18,7 +18,7 @@ const SCHEMA = [
 let ready = false;
 const okNs = s => /^[\w-]{1,40}$/.test(String(s)) ? String(s) : "main";
 const okId = s => /^[\w-]{1,64}$/.test(String(s));
-const COLS = /^(items|pt|inv|cash|att|pj|xl|cl|meta)$/;
+const COLS = /^(items|pt|inv|cash|att|pj|xl|cl|rj|pd|meta)$/;
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "Authorization, Content-Type",
@@ -257,11 +257,15 @@ export default {
         const r = await getT(env, x[1]);
         return J({ t: r ? tr(r) : null });
       }
-      if ((x = p.match(/^\/api\/transfer\/([\w-]+)\/(receive|cancel)$/)) && m === "POST") {
+      if ((x = p.match(/^\/api\/transfer\/([\w-]+)\/(receive|cancel|reject|unreceive)$/)) && m === "POST") {
         const body = await req.json(), by = A.u && !A.adm ? A.u.branch : String(body.by || "");
-        const q = x[2] === "receive"
-          ? "UPDATE transfers SET status='received',rdate=?2,upd=?2 WHERE id=?1 AND to_id=?3 AND status='sent'"
-          : "UPDATE transfers SET status='cancelled',upd=?2 WHERE id=?1 AND from_id=?3 AND status='sent'";
+        const QS = {
+          receive: "UPDATE transfers SET status='received',rdate=?2,upd=?2 WHERE id=?1 AND to_id=?3 AND status='sent'",
+          cancel: "UPDATE transfers SET status='cancelled',upd=?2 WHERE id=?1 AND from_id=?3 AND status IN ('sent','rejected')",
+          reject: "UPDATE transfers SET status='rejected',upd=?2 WHERE id=?1 AND to_id=?3 AND status='sent'",
+          unreceive: "UPDATE transfers SET status='sent',rdate=NULL,upd=?2 WHERE id=?1 AND to_id=?3 AND status='received'"
+        };
+        const q = QS[x[2]];
         const r = await env.DB.prepare(q).bind(x[1], now, by).run();
         const row = await getT(env, x[1]);
         if (!r.meta.changes) return J({ ok: false, t: row ? tr(row) : null }, 409);
