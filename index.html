@@ -207,7 +207,7 @@ try{const s=localStorage.getItem(K);if(s)db=JSON.parse(s);else{const o=JSON.pars
 let SES=null;try{SES=sessionStorage.getItem('shopsess')}catch(e){}
 let Q=[],DIRTY=0;try{Q=JSON.parse(localStorage.getItem('shopq')||'[]');DIRTY=+localStorage.getItem('shopd')||0}catch(e){}
 const saveQ=()=>{try{localStorage.setItem('shopq',JSON.stringify(Q));localStorage.setItem('shopd',DIRTY)}catch(e){}};
-const APP_VER='2026-12-05.1';
+const APP_VER='2026-12-05.2';
 let CB=null,cT=null,CSYNC=0,cDirty=0,CERR=0,cWarned=0,FORCEM=0;
 function loadCB(){try{CB=JSON.parse(localStorage.getItem('shopcb')||'null')}catch(e){}if(!CB)CB={init:0,since:0,rec:{},st:{}}}
 function saveCB(){try{localStorage.setItem('shopcb',JSON.stringify(CB))}catch(e){}}
@@ -275,7 +275,7 @@ const dl=k=>pk===k?'تأكيد؟':'حذف';
 function toast(x){const t=$('#toast');t.textContent=x;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
 /* ===== مهام اليوم (مرتبطة بالمشروعات) + تتبع المواقع واكتشاف التوقف ===== */
 const PRL={1:'عالية',2:'متوسطة',3:'منخفضة'};
-let dyd={d:ymd(new Date()),pj:'',t:'',tm:'',pr:2,te:'',pl:'',o:'',la:null,lo:null};
+let dyd={d:ymd(new Date()),mode:'new',pj:'',tm:'',pr:2,pl:'',o:'',la:null,lo:null};
 let TRK={on:0,id:null,last:null,pts:[]};
 try{TRK.pts=JSON.parse(localStorage.getItem('shoptrk')||'[]');TRK.on=+localStorage.getItem('shoptrkon')||0}catch(e){}
 const trkSave=()=>{try{localStorage.setItem('shoptrk',JSON.stringify(TRK.pts));localStorage.setItem('shoptrkon',TRK.on)}catch(e){}};
@@ -293,34 +293,88 @@ function dyCalc(){const P=TRK.pts,out=[];let i=0;while(i<P.length){let j=i,sx=P[
 function dyStays(){const now=Date.now();let ch=0;dyCalc().forEach(s=>{if(now-s.b<5*60000)return;const id='v'+s.a.toString(36);const v=dbA('vis').find(x=>x.id===id);const pl=dbA('plc').find(p=>gdist(p,s)<=80);if(!v){dbA('vis').push({id,a:s.a,b:s.b,la:+s.la.toFixed(5),lo:+s.lo.toFixed(5),pl:pl?pl.id:''});ch=1}else if(v.b!==s.b){v.b=s.b;ch=1}});if(ch){sv();if(tab==='day')render()}}
 function dyName(id){const v=dbA('vis').find(x=>x.id===id);if(!v)return;const n=(prompt('اسم المكان (عميل، مشروع، مخزن…)')||'').trim();if(!n)return;const p={id:uid(),n,la:v.la,lo:v.lo,by:whoN()};dbA('plc').push(p);dbA('vis').forEach(x=>{if(!x.pl&&gdist(x,p)<=80)x.pl=p.id});sv();render()}
 const dyPend=()=>dbA('tsk').filter(x=>x.d===ymd(new Date())&&x.st!=='done').length;
-function dyPj(v){dyd.pj=v;const p=dbA('pj').find(z=>z.id===v);if(p){dyd.t=p.name;dyd.te=(p.tech&&p.tech.m&&p.tech.m.id)||dyd.te}render()}
+let LASTPJ='',LASTNM='';
 function dyGps(){if(!navigator.geolocation)return toast('المتصفح لا يدعم تحديد الموقع');navigator.geolocation.getCurrentPosition(p=>{dyd.la=+p.coords.latitude.toFixed(5);dyd.lo=+p.coords.longitude.toFixed(5);render()},()=>toast('تعذر تحديد الموقع'),{enableHighAccuracy:true,timeout:20000})}
-function dyAdd(){const p=dbA('pj').find(z=>z.id===dyd.pj);if(!p)return toast('اختر المشروع');const t=(dyd.t||p.name).trim();let pid='';const pn=(dyd.pl||'').trim();if(pn){let q=dbA('plc').find(z=>z.n.trim().toLowerCase()===pn.toLowerCase());if(!q){q={id:uid(),n:pn,by:whoN()};if(dyd.la!=null){q.la=dyd.la;q.lo=dyd.lo}dbA('plc').push(q)}else if(dyd.la!=null&&q.la==null){q.la=dyd.la;q.lo=dyd.lo}pid=q.id}dbA('tsk').push({id:uid(),pj:p.id,t,d:dyd.d,tm:dyd.tm,pr:+dyd.pr,te:dyd.te,pl:pid,o:dyd.o,st:'open',by:whoN()});dyd=Object.assign(dyd,{pj:'',t:'',tm:'',pr:2,te:'',pl:'',o:'',la:null,lo:null});sv();render()}
+async function dyAdd(){
+  let pid='',nm='',tm=null,ta=null,li=null,br='هذا الفرع';
+  if(dyd.mode==='old'){
+    const p=dbA('pj').find(z=>z.id===dyd.pj);if(!p)return toast('اختر المشروع');
+    pid=p.id;nm=p.name;tm=p.tech&&p.tech.m&&p.tech.m.id||'';ta=p.tech&&p.tech.a&&p.tech.a.id||'';
+  }else{
+    if(!can('proj'))return toast(NOP);
+    tm=pjd.m;ta=pjd.a;li=cart.p.map(l=>({n:l.n,q:l.q}));
+    if(pjd.t!=='local'){const b=BR.find(z=>z.id===pjd.t);br=b?b.name:''}
+    const nt=pjd.o;LASTPJ='';
+    await sendP();
+    if(!LASTPJ)return;
+    pid=LASTPJ;nm=LASTNM;dyd.o=nt;
+  }
+  let pl='';const pn=(dyd.pl||'').trim();
+  if(pn){let q=dbA('plc').find(z=>z.n.trim().toLowerCase()===pn.toLowerCase());if(!q){q={id:uid(),n:pn,by:whoN()};if(dyd.la!=null){q.la=dyd.la;q.lo=dyd.lo}dbA('plc').push(q)}else if(dyd.la!=null&&q.la==null){q.la=dyd.la;q.lo=dyd.lo}pl=q.id}
+  dbA('tsk').push({id:uid(),pj:pid,pn:nm,t:nm,d:dyd.d,tm:dyd.tm,pr:+dyd.pr,tm_:tm||'',ta:ta||'',li,br,pl,o:dyd.o,st:'open',by:whoN()});
+  dyd=Object.assign(dyd,{pj:'',tm:'',pr:2,pl:'',o:'',la:null,lo:null});sv();toast('تم حفظ المهمة');render();
+}
 function dyTog(id){const x=dbA('tsk').find(z=>z.id===id);if(!x)return;x.st=x.st==='done'?'open':'done';sv();render()}
 function dyDel(id){if(!conf('dt'+id))return;db.tsk=dbA('tsk').filter(z=>z.id!==id);sv();render()}
-function dyWa(id){const x=dbA('tsk').find(z=>z.id===id);if(!x)return;const te=dbA('tech').find(t=>t.id===x.te);if(!te||!te.ph)return toast('لا يوجد رقم للفني — أضفه من شاشة الفنيين');let ph=String(te.ph).replace(/\D/g,'');if(ph.startsWith('00'))ph=ph.slice(2);else if(ph.startsWith('0'))ph='20'+ph.slice(1);const p=dbA('pj').find(z=>z.id===x.pj),pl=dbA('plc').find(z=>z.id===x.pl);const L=['مهمة '+dt(x.d)+(x.tm?' الساعة '+x.tm:''),'المشروع: '+(p?p.name:x.t),p&&x.t&&x.t!==p.name?'المطلوب: '+x.t:'',x.o?'ملاحظات: '+x.o:'',pl?'المكان: '+pl.n+(pl.la!=null?' https://maps.google.com/?q='+pl.la+','+pl.lo:''):''];if(p&&(p.lines||[]).length)L.push('الأصناف: '+p.lines.slice(0,12).map(l=>l.n+' × '+l.q).join('، '));x.sent=Date.now();sv();window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(L.filter(Boolean).join('\n')),'_blank');render()}
+function dyStat(x){
+  const p=dbA('pj').find(z=>z.id===x.pj);
+  if(p)return p.st==='done'?'✅ صدرت فاتورة المشروع':'📦 المشروع #'+(p.no||'')+' جاهز لتجهيز الفاتورة';
+  const t=TR.find(z=>z.id===x.pj);
+  if(t)return t.status==='received'?'📥 استلمه فرع '+t.toName:t.status==='rejected'?'❌ رفضه فرع '+t.toName:'📤 مرسل لفرع '+t.toName+' — بانتظار الاستلام';
+  if(Q.some(o=>o.k==='proj'&&o.id===x.pj))return '⏳ سيُرسل عند توفر الإنترنت';
+  return '';
+}
+function dyWa(id,who){
+  const x=dbA('tsk').find(z=>z.id===id);if(!x)return;
+  const p=dbA('pj').find(z=>z.id===x.pj),tid=who==='a'?x.ta:x.tm_,te=dbA('tech').find(t=>t.id===tid);
+  if(!te||!te.ph)return toast('لا يوجد رقم تليفون لهذا الفني — أضفه من شاشة الفنيين');
+  let ph=String(te.ph).replace(/\D/g,'');if(ph.startsWith('00'))ph=ph.slice(2);else if(ph.startsWith('0'))ph='20'+ph.slice(1);
+  const m=dbA('tech').find(t=>t.id===x.tm_),a=dbA('tech').find(t=>t.id===x.ta),pl=dbA('plc').find(z=>z.id===x.pl);
+  const items=x.li||(p&&p.lines||[]).map(l=>({n:l.n,q:l.q})),note=(p&&p.note)||x.o||'';
+  const day=new Date(x.d+'T00:00').toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
+  const L=['السلام عليكم يا '+te.n,'',
+    '📋 *مهمة جديدة*','━━━━━━━━━━',
+    '📅 *الموعد:* '+day+(x.tm?' — الساعة '+x.tm:''),
+    '⚡ *الأولوية:* '+(PRL[x.pr]||''),
+    '🏗️ *المشروع:* '+(p&&p.no?'#'+p.no+' — ':'')+x.pn,
+    pl?'📍 *المكان:* '+pl.n+(pl.la!=null?'\n🗺️ https://maps.google.com/?q='+pl.la+','+pl.lo:''):'',
+    '👷 *الفني المسئول:* '+(m?m.n:'—')+(a?'\n🤝 *المساعد:* '+a.n:''),
+    note?'📝 *ملاحظات:* '+note:'',
+    items.length?'\n📦 *الأصناف المطلوبة:*\n'+items.slice(0,25).map((l,i)=>(i+1)+'. '+l.n+' × '+l.q).join('\n'):'',
+    '━━━━━━━━━━','✅ برجاء الرد بـ "تم الاستلام"، وعند الانتهاء بـ "تم التنفيذ".'];
+  x.sent=Date.now();sv();
+  window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(L.filter((v,i)=>v!==''||L[i-1]===''||i===1).join('\n')),'_blank');render();
+}
 const DYN=new Set();
 function dyRemind(){const n=new Date(),today=ymd(n);dbA('tsk').forEach(x=>{if(x.d!==today||x.st==='done'||!x.tm||DYN.has(x.id))return;const[h,mi]=x.tm.split(':').map(Number),df=(h*60+mi)-(n.getHours()*60+n.getMinutes());if(df>=0&&df<=15){DYN.add(x.id);toast('⏰ موعد بعد '+df+' دقيقة: '+x.t);try{if(window.Notification&&Notification.permission==='granted')new Notification('موعد قريب',{body:x.t+' — '+x.tm})}catch(e){}}})}
 setInterval(()=>{if(TRK.on&&TRK.last){const l=TRK.pts[TRK.pts.length-1],n=Date.now();if(!l||n-l.t>=55000){trkAdd({t:n,la:TRK.last.la,lo:TRK.last.lo});trkSave()}dyStays()}if(typeof logged==='function'&&logged())dyRemind()},60000);
 setTimeout(()=>{if(TRK.on)trkStart()},1500);
 function vDay(){
-  const d=dyd.d,P=dbA('pj').slice().reverse().sort((a,b)=>(a.st==='done')-(b.st==='done')),pj=id=>dbA('pj').find(p=>p.id===id);
+  const d=dyd.d,old=dyd.mode==='old',me=S().br.id;
+  const P=dbA('pj').slice().reverse().sort((a,b)=>(a.st==='done')-(b.st==='done'));
   const T=dbA('tsk').filter(x=>x.d===d).sort((a,b)=>(a.st==='done')-(b.st==='done')||(a.tm||'99:99').localeCompare(b.tm||'99:99')||(a.pr-b.pr));
   const V=dbA('vis').filter(x=>ymd(x.a)===d).sort((a,b)=>a.a-b.a),cur=dyCalc().filter(s=>Date.now()-s.b<5*60000).pop();
   const pn=id=>{const p=dbA('plc').find(z=>z.id===id);return p?p.n:''};
-  return `<div class="panel"><h3>📍 تتبع الموقع</h3><p style="margin:0 0 10px">${TRK.on?'🟢 التتبع شغال — اترك التطبيق مفتوحًا والشاشة تعمل (المتصفح يوقف التتبع عند قفل الشاشة).':'⚪ التتبع متوقف.'}${cur&&TRK.on?'<br>واقف في نفس المكان منذ '+f(Math.round((Date.now()-cur.a)/60000))+' دقيقة.':''}</p><div class="row"><button class="btn ${TRK.on?'g':''}" onclick="${TRK.on?'trkStop()':'trkStart();try{Notification.requestPermission()}catch(e){}'}">${TRK.on?'إيقاف التتبع':'بدء التتبع'}</button><small>نقاط محفوظة على جهازك: ${f(TRK.pts.length)}</small></div></div>
-  <div class="panel"><h3>مهمة جديدة</h3><div class="grid">
-  <input type="date" value="${esc(d)}" onchange="dyd.d=this.value;render()">
-  <select onchange="dyPj(this.value)"><option value="">— اختر المشروع —</option>${opts(P,p=>`<option value="${p.id}" ${dyd.pj===p.id?'selected':''}>${p.no?f(p.no)+' — ':''}${esc(p.name)}${p.st==='done'?' (تمت فاتورته)':''}</option>`)}</select>
-  <input placeholder="المطلوب (اختياري)" value="${esc(dyd.t)}" oninput="dyd.t=this.value">
-  <input type="time" value="${esc(dyd.tm)}" onchange="dyd.tm=this.value">
-  <select onchange="dyd.pr=this.value"><option value="1" ${dyd.pr==1?'selected':''}>أولوية عالية</option><option value="2" ${dyd.pr==2?'selected':''}>أولوية متوسطة</option><option value="3" ${dyd.pr==3?'selected':''}>أولوية منخفضة</option></select>
-  <select onchange="dyd.te=this.value"><option value="">الفني (اختياري)</option>${techOpts(dyd.te)}</select>
-  <input list="dypl" placeholder="المكان: اكتب الاسم أو اختر من المحفوظة" value="${esc(dyd.pl)}" oninput="dyd.pl=this.value"><datalist id="dypl">${opts(dbA('plc'),p=>`<option value="${esc(p.n)}">`)}</datalist>
-  <button class="btn s g" type="button" onclick="dyGps()">${dyd.la!=null?'✔ تم التقاط الموقع':'📍 استخدم موقعي الحالي للمكان'}</button>
-  <input placeholder="ملاحظات" value="${esc(dyd.o)}" oninput="dyd.o=this.value"></div>
-  <div class="row" style="margin-top:10px"><button class="btn" onclick="dyAdd()">إضافة للمهام</button></div></div>
-  <div class="panel"><h3>مهام ${dt(d)} (${f(T.length)})</h3>${T.length?opts(T,x=>{const p=pj(x.pj),te=dbA('tech').find(t=>t.id===x.te),pl=dbA('plc').find(t=>t.id===x.pl);return `<div class="panel" style="margin-bottom:8px;background:var(--bg);${x.st==='done'?'opacity:.6':''}"><div class="row"><b>${x.tm?esc(x.tm)+' — ':''}${esc(x.t)}</b><span class="tag">${PRL[x.pr]||''}</span></div><small>${p?'المشروع: '+esc(p.name):'مشروع محذوف'}${te?' — الفني: '+esc(te.n):''}${pl?' — '+esc(pl.n):''}${x.sent?' — ✔ أُرسلت':''}${x.o?'<br>'+esc(x.o):''}</small><div class="row" style="margin-top:8px"><button class="btn s ${x.st==='done'?'g':''}" onclick="dyTog('${x.id}')">${x.st==='done'?'إعادة فتح':'تم'}</button>${te?`<button class="btn s g" onclick="dyWa('${x.id}')">واتساب للفني</button>`:''}${pl&&pl.la!=null?`<a class="btn s g" target="_blank" href="https://maps.google.com/?q=${pl.la},${pl.lo}">الخريطة</a>`:''}<button class="btn s g" onclick="dyDel('${x.id}')">${dl('dt'+x.id)}</button></div></div>`}):'<div class="empty">لا توجد مهام في هذا اليوم.</div>'}</div>
+  const tn=id=>{const t=dbA('tech').find(z=>z.id===id);return t?t.n:''};
+  return `<div class="panel"><h3>مهمة جديدة</h3>
+  <div class="row" style="margin-bottom:12px"><button class="btn s ${old?'g':''}" onclick="dyd.mode='new';render()">مشروع جديد + طلب تجهيز</button><button class="btn s ${old?'':'g'}" onclick="dyd.mode='old';render()">ربط بمشروع موجود</button></div>
+  <div class="sec">١) الموعد</div><div class="grid"><input type="date" value="${esc(d)}" onchange="dyd.d=this.value;render()"><input type="time" value="${esc(dyd.tm)}" onchange="dyd.tm=this.value">
+  <select onchange="dyd.pr=this.value"><option value="1" ${dyd.pr==1?'selected':''}>أولوية عالية</option><option value="2" ${dyd.pr==2?'selected':''}>أولوية متوسطة</option><option value="3" ${dyd.pr==3?'selected':''}>أولوية منخفضة</option></select></div>
+  <div class="sec">٢) المكان</div><div class="grid"><input list="dypl" placeholder="اكتب اسم المكان أو اختر من المحفوظة" value="${esc(dyd.pl)}" oninput="dyd.pl=this.value"><datalist id="dypl">${opts(dbA('plc'),p=>`<option value="${esc(p.n)}">`)}</datalist>
+  <button class="btn s g" type="button" onclick="dyGps()">${dyd.la!=null?'✔ تم التقاط الموقع':'📍 استخدم موقعي الحالي'}</button></div>
+  ${old?`<div class="sec">٣) المشروع</div><div class="grid"><select onchange="dyd.pj=this.value"><option value="">— اختر المشروع —</option>${opts(P,p=>`<option value="${p.id}" ${dyd.pj===p.id?'selected':''}>${p.no?f(p.no)+' — ':''}${esc(p.name)}${p.st==='done'?' (تمت فاتورته)':''}</option>`)}</select><input placeholder="ملاحظات للفني (اختياري)" value="${esc(dyd.o)}" oninput="dyd.o=this.value"></div>`
+  :`<div class="sec">٣) بيانات المشروع</div><div class="grid"><input placeholder="اسم المشروع" value="${esc(pjd.n)}" oninput="pjd.n=this.value">
+  <select onchange="pjd.t=this.value"><option value="local">تجهيز الفاتورة في هذا الفرع</option>${opts(BR.filter(b=>b.id!==me),b=>`<option value="${b.id}" ${pjd.t===b.id?'selected':''}>طلب البضاعة من فرع: ${esc(b.name)}</option>`)}</select>
+  <select onchange="pjd.m=this.value"><option value="">الفني المسئول (اختياري)</option>${techOpts(pjd.m)}</select><select onchange="pjd.a=this.value"><option value="">الفني المساعد (اختياري)</option>${techOpts(pjd.a)}</select>
+  <input placeholder="ملاحظات (اختياري)" value="${esc(pjd.o)}" oninput="pjd.o=this.value"></div>
+  <div class="sec">٤) البضاعة المطلوبة</div>
+  <div style="position:relative;margin-bottom:8px"><input id="ds" placeholder="اكتب اسم الصنف أو كوده" autocomplete="off" oninput="sug()" onfocus="sug()" onblur="setTimeout(()=>{const g=$('#sg');if(g)g.style.display='none'},150)" onkeydown="sgKey(event)"><input type="hidden" id="di"><div id="sg" class="sg"></div></div>
+  <div class="grid"><input id="dq" type="number" min="1" value="1" onkeydown="if(event.key==='Enter')addPL()"><button class="btn g" onclick="addPL()">أضف للمشروع</button></div><div class="sc" id="pcart">${pcartH()}</div>`}
+  <div class="row" style="margin-top:12px"><button class="btn" onclick="dyAdd()">${old?'حفظ المهمة':(pjd.t==='local'?'حفظ المهمة والمشروع':'حفظ المهمة وإرسال الطلب للفرع')}</button></div></div>
+  <div class="panel"><h3>مهام ${dt(d)} (${f(T.length)})</h3>${T.length?opts(T,x=>{const p=dbA('pj').find(z=>z.id===x.pj),pl=dbA('plc').find(z=>z.id===x.pl),hasM=!!tn(x.tm_),hasA=!!tn(x.ta);return `<div class="panel" style="margin-bottom:8px;background:var(--bg);${x.st==='done'?'opacity:.6':''}"><div class="row"><b>${x.tm?esc(x.tm)+' — ':''}${esc(x.pn||x.t)}</b><span class="tag">${PRL[x.pr]||''}</span></div>
+  <small>${esc(dyStat(x))}${pl?'<br>📍 '+esc(pl.n):''}${hasM?'<br>👷 '+esc(tn(x.tm_))+(hasA?' + '+esc(tn(x.ta)):''):''}${x.sent?'<br>✔ أُرسلت للفني':''}</small>
+  <div class="row" style="margin-top:8px"><button class="btn s ${x.st==='done'?'g':''}" onclick="dyTog('${x.id}')">${x.st==='done'?'إعادة فتح':'تم'}</button>${p&&p.st!=='done'&&can('sell')?`<button class="btn s" onclick="prepP('${p.id}')">تجهيز الفاتورة</button>`:''}<button class="btn s g" onclick="go('proj')">المشروعات</button>${hasM?`<button class="btn s g" onclick="dyWa('${x.id}','m')">واتساب للمسئول</button>`:''}${hasA?`<button class="btn s g" onclick="dyWa('${x.id}','a')">واتساب للمساعد</button>`:''}${pl&&pl.la!=null?`<a class="btn s g" target="_blank" href="https://maps.google.com/?q=${pl.la},${pl.lo}">الخريطة</a>`:''}<button class="btn s g" onclick="dyDel('${x.id}')">${dl('dt'+x.id)}</button></div></div>`}):'<div class="empty">لا توجد مهام في هذا اليوم.</div>'}</div>
+  <div class="panel"><h3>📍 تتبع الموقع</h3><p style="margin:0 0 10px">${TRK.on?'🟢 التتبع شغال — اترك التطبيق مفتوحًا والشاشة منورة. للتتبع مع قفل الشاشة استخدم تطبيق التتبع.':'⚪ التتبع متوقف.'}${cur&&TRK.on?'<br>واقف في نفس المكان منذ '+f(Math.round((Date.now()-cur.a)/60000))+' دقيقة.':''}</p><div class="row"><button class="btn ${TRK.on?'g':''}" onclick="${TRK.on?'trkStop()':'trkStart()'}">${TRK.on?'إيقاف التتبع':'بدء التتبع'}</button></div></div>
   <div class="panel"><h3>الأماكن التي توقفت فيها</h3>${V.length?opts(V,v=>`<div class="row" style="margin-bottom:6px"><span>${new Date(v.a).toLocaleTimeString('ar-EG',{timeStyle:'short'})} → ${new Date(v.b).toLocaleTimeString('ar-EG',{timeStyle:'short'})} (${f(Math.round((v.b-v.a)/60000))} دقيقة)</span>${v.pl&&pn(v.pl)?`<b>${esc(pn(v.pl))}</b>`:`<button class="btn s" onclick="dyName('${v.id}')">سمّي المكان</button>`}<a class="btn s g" target="_blank" href="https://maps.google.com/?q=${v.la},${v.lo}">الخريطة</a></div>`):'<div class="empty">لم يُسجَّل توقف طويل (10 دقائق أو أكثر) في هذا اليوم.</div>'}</div>`;
 }
 
@@ -3107,7 +3161,7 @@ async function sendP(){
   if(d==='local'){
     db.pj=db.pj||[];const pid='pj-'+uid();
     db.pj.push({id:pid,name:nm,from:S().br.name,date:now,lines,note,no,st:'new',by:whoN(),tech:{m:tm?{id:tm.id,n:tm.n}:null,a:ta?{id:ta.id,n:ta.n}:null}});
-    techAssign(pid,nm,tm,ta);
+    techAssign(pid,nm,tm,ta);LASTPJ=pid;LASTNM=nm;
     cart.p=[];pjd={n:'',t:'local',o:'',m:'',a:''};sv();toast('تم حفظ المشروع، ويمكنك تجهيز فاتورته الآن');render();return;
   }
   const b=BR.find(x=>x.id===d);if(!b)return toast('الفرع غير معروف');
@@ -3115,7 +3169,7 @@ async function sendP(){
   let ok=false;
   if(bdb&&navigator.onLine){try{await bdb.collection('transfers').doc(id).set(doc);ok=true}catch(e){}}
   if(!ok){Q.push({k:'proj',id,doc});saveQ()}
-  techAssign(id,nm,tm,ta);
+  techAssign(id,nm,tm,ta);LASTPJ=id;LASTNM=nm;
   cart.p=[];pjd={n:'',t:'local',o:'',m:'',a:''};sv();netUI();
   toast(ok?'تم إرسال المشروع إلى فرع '+b.name+'، وسيظهر له إشعار بصوت':'غير متصل: سيُرسل تلقائياً عند توفر الإنترنت');render();
 }
