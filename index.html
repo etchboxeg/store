@@ -1584,9 +1584,38 @@ function saveI(){if(!(can('item_add')))return toast(NOP);
   sv();toast('تم حفظ الصنف');render();
 }
 function editI(id){
-  const i=item(id);$('#iid').value=id;$('#nm').value=i.name;$('#ic').value=i.cat;$('#ik').value=i.code;
-  [0,1,2].forEach(k=>$('#ip'+k).value=i.p[k]);$('#ib').value=i.cost;$('#im').value=i.min;
-  S().wh.forEach((w,k)=>$('#iq'+k).value=(i.s||[])[k]||0);window.scrollTo({top:0,behavior:'smooth'});
+  const i=item(id);if(!i)return;
+  const W=S().wh,cats=allCats(),cc=canC();
+  const cl=cats.includes(i.cat)?cats:cats.concat(i.cat?[i.cat]:[]);
+  $('#mdl').innerHTML=`<div class="box" style="max-width:560px"><h3 style="margin-bottom:14px">تعديل الصنف: ${esc(i.name)}</h3>
+  <div class="sec" style="margin-top:2px">البيانات الأساسية</div>
+  <div class="grid">
+  <label class="fl"><span>اسم الصنف</span><input id="e_nm" value="${esc(i.name)}" placeholder="اسم الصنف"></label>
+  <label class="fl"><span>الفئة</span><select id="e_ic">${opts(cl,c=>`<option ${c===i.cat?'selected':''}>${esc(c)}</option>`)}</select></label>
+  <label class="fl"><span>الكود / الباركود</span><input id="e_ik" value="${esc(i.code||'')}" placeholder="الكود / الباركود"></label>
+  </div>
+  <div class="sec">الأسعار</div>
+  <div class="grid">
+  ${opts(S().pl,(n,k)=>`<label class="fl"><span>سعر البيع — ${esc(n)}</span><input id="e_ip${k}" type="number" min="0" value="${esc(i.p[k]!=null?i.p[k]:'')}" placeholder="سعر ${esc(n)}"></label>`)}
+  <label class="fl"><span>سعر الشراء (التكلفة)</span><input id="e_ib" type="number" min="0" value="${esc(i.cost!=null?i.cost:'')}" placeholder="التكلفة" ${cc?'':'disabled'}></label>
+  </div>
+  <div class="sec">المخزون</div>
+  <div class="grid">
+  <label class="fl"><span>حد التنبيه</span><input id="e_im" type="number" min="0" value="${esc(i.min!=null?i.min:'')}" placeholder="حد التنبيه"></label>
+  ${opts(W,(n,k)=>`<label class="fl"><span>رصيد ${esc(n)} (الجرد)</span><input id="e_iq${k}" type="number" value="${esc((i.s||[])[k]||0)}" placeholder="رصيد ${esc(n)}"></label>`)}
+  </div>
+  <div class="row" style="margin-top:14px"><button class="btn" onclick="saveIE('${i.id}')">حفظ التعديل</button><button class="btn g" onclick="closeM()">إلغاء</button></div></div>`;
+  $('#mdl').style.display='flex';
+  setTimeout(()=>{const e=$('#e_nm');if(e)e.focus()},50);
+}
+function saveIE(id){
+  if(!(can('item_add')))return toast(NOP);
+  const i=item(id);if(!i)return closeM();
+  const n=V('e_nm').trim();if(!n)return toast('اكتب اسم الصنف');
+  let p=[0,1,2].map(k=>+V('e_ip'+k)||0);p=p.map(x=>x||p[0]);
+  Object.assign(i,{name:n,code:V('e_ik').trim(),cat:V('e_ic'),p,min:+V('e_im')||0,s:S().wh.map((w,k)=>+V('e_iq'+k)||0)});
+  if(canC())i.cost=+V('e_ib')||0;
+  closeM();sv();toast('تم حفظ التعديل');render();
 }
 function delI(id){if(!(can('item_del')))return toast(NOP);if(!conf(id))return;db.items=db.items.filter(i=>i.id!==id);sv();toast('تم حذف الصنف');render()}
 function xfer(){
