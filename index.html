@@ -155,6 +155,29 @@ small{color:var(--mu)}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (max-width:560px){.cards{grid-template-columns:1fr 1fr;gap:10px}.cards .card:last-child:nth-child(odd){grid-column:1/-1}.card{padding:12px}.card b{font-size:20px}.ci{width:38px;height:38px;border-radius:11px}.tiles{grid-template-columns:repeat(3,1fr)!important;gap:10px}.tile{padding:14px 4px 12px;font-size:12.5px;gap:8px;border-radius:16px}.tile i{width:46px;height:46px;border-radius:14px}.tile i svg{width:24px;height:24px}.tile em{top:6px;inset-inline-end:6px}.nb{font-size:0;gap:0;padding:6px}.nb::before{margin:0}.un{display:none}#uname{padding:3px}.top{padding:10px 12px;gap:8px}h1{font-size:17px}main{padding:14px 12px 40px}.panel{padding:14px;border-radius:16px}.hello h2{font-size:19px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:700px){
+header .btn svg{width:15px;height:15px;margin-inline-end:4px}.bell svg{width:18px;height:18px}
+.tiles{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+.tile{padding:10px 4px 9px;font-size:12px;gap:6px;border-radius:14px}
+.tile i{width:38px;height:38px;border-radius:12px}.tile i svg{width:20px;height:20px}
+.tile em{min-width:18px;height:18px;font-size:11px;top:5px;inset-inline-end:5px}
+.card.ic{gap:10px}.ci{width:34px;height:34px;border-radius:10px}.ci svg{width:19px;height:19px}
+.card span{font-size:12px}.card b{font-size:18px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+input,select,textarea{font-size:16px;padding:8px 10px;min-height:40px;border-radius:9px}
+.btn{padding:8px 12px;font-size:14px;min-height:40px}.btn.s{min-height:30px;padding:3px 10px;font-size:12.5px}
+body.touch .btn,body.touch input,body.touch select{padding:9px 12px;font-size:15px;min-height:44px}
+.sg{max-height:min(45vh,320px);border-radius:12px}
+.sgi{flex-wrap:wrap;gap:2px 10px;padding:8px 11px;font-size:13px}
+.sgi b{flex:1 1 100%;font-size:13.5px;line-height:1.35}
+.sgi span{font-size:12px;color:var(--mu);white-space:nowrap}.sgi span.z{color:var(--dg)}
+th,td{padding:8px 10px;font-size:13px}th{font-size:12px}
+.stk th:first-child,.stk td:first-child{min-width:110px}
+.ov .box{padding:16px;border-radius:16px}
+h3{font-size:15px}.total{font-size:16px;padding:10px 12px}
+.sc{max-height:min(70vh,640px)}
+}
+@media (max-width:380px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cards{grid-template-columns:1fr!important}}
 #pv{display:none;position:fixed;inset:0;background:#fff;color:#000;overflow:auto;padding:20px;z-index:60}
 #pv th,#pv td{border-bottom:1px solid #ccc;color:#000;background:none}
 #pv .tag{background:#eee;color:#000}
