@@ -223,6 +223,22 @@ mark{background:transparent;color:var(--pr);font-weight:800}
 .chbar .btn svg{width:20px;height:20px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chn{color:hsl(var(--h) 75% 70%)}}
 :root[data-theme="dark"] .chn{color:hsl(var(--h) 75% 70%)}
+#asf{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:16px;z-index:44;width:52px;height:52px;border-radius:50%;border:0;background:var(--pr);color:var(--pt);display:none;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer;padding:0}
+#asf svg{width:25px;height:25px}
+.asp{position:fixed;inset-inline:0;bottom:0;z-index:46;display:none;justify-content:center;padding:0 8px calc(8px + env(safe-area-inset-bottom,0px))}
+.asp.on{display:flex}
+.asb{width:100%;max-width:520px;background:var(--sf);border:1px solid var(--bd);border-radius:18px;box-shadow:0 -8px 30px rgba(0,0,0,.28);padding:12px;display:flex;flex-direction:column;gap:8px;max-height:78vh;overflow:auto}
+.ash{display:flex;align-items:center;justify-content:space-between;font-weight:800}
+#asl{overflow:auto;display:flex;flex-direction:column;gap:6px;min-height:60px;max-height:40vh}
+.asm{padding:8px 11px;border-radius:12px;font-size:13.5px;background:var(--bg2);align-self:flex-start;max-width:94%}
+.asm.u{background:var(--pr);color:var(--pt);align-self:flex-end}
+.asm.w{background:var(--wb);color:var(--wr)}
+.asm.c{border:1px solid var(--pr)}
+.asi{display:flex;gap:6px;align-items:flex-end}.asi textarea{flex:1;min-height:36px;max-height:110px;resize:none;font:inherit;font-size:13.5px;color:var(--tx);background:var(--sf);border:1px solid var(--bd2);border-radius:9px;padding:7px 10px;width:100%;min-width:0}.asw{opacity:.7}
+#asm.rec{background:var(--dg);color:#fff;animation:aspulse 1s infinite}
+@keyframes aspulse{50%{opacity:.55}}
+.asd summary{cursor:pointer;color:var(--mu);font-size:12.5px}
+@media print{#asf,.asp{display:none!important}}
 </style>
 </head>
 <body>
@@ -418,8 +434,356 @@ function vDay(){
 }
 
 const T={home:['الرئيسية',vHome],sell:['فاتورة بيع',()=>vDoc('s')],buy:['فاتورة شراء',()=>vDoc('b')],items:['الأصناف والمخازن',vItems],c:['العملاء',()=>vPt('c')],cr:['آجل العملاء',vCr],s:['الموردين',()=>vPt('s')],cash:['الخزينة',vCash],exp:['المصروفات',vExp],ph:['صيانة الهاتف',vPh],inv:['أرشيف الفواتير',vInv],rpt:['التقارير',vRpt],att:['الحضور والانصراف',vAtt],tech:['الفنيون والرواتب',vTech],users:['المستخدمون والفروع',vUsers],proj:['المشروعات',vProj],day:['مهام اليوم',vDay],chat:['الشات الداخلي',vChat],low:['الأصناف الناقصة',vLow],cnt:['جرد المخزون',vCnt],net:['الفروع والبحث',vNet],srch:['بحث شامل',vSrch],set:['الإعدادات',vSet]};
+/* ===== المساعد الصوتي: يفهم الأوامر بالعامية المصرية وينفّذها على البرنامج ===== */
+var asRec=null,asPend=null,asBusy=false;
+const asN=t=>String(t||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/(\d)[,٬](?=\d{3})/g,'$1').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[،,؛;؟?!:"«»()]/g,' ').replace(/\.(?!\d)/g,' ').toLowerCase().replace(/\s+/g,' ').trim();
+const AS_U={واحد:1,واحده:1,اتنين:2,اثنين:2,اتنان:2,تلاته:3,ثلاثه:3,تلات:3,ثلاث:3,اربعه:4,اربع:4,خمسه:5,خمس:5,سته:6,ست:6,سبعه:7,سبع:7,تمانيه:8,ثمانيه:8,تمان:8,ثمان:8,تسعه:9,تسع:9,عشره:10,عشر:10,احداشر:11,اتناشر:12,تلتاشر:13,اربعتاشر:14,خمستاشر:15,ستاشر:16,سبعتاشر:17,تمنتاشر:18,تسعتاشر:19};
+const AS_T={عشرين:20,تلاتين:30,ثلاثين:30,اربعين:40,خمسين:50,ستين:60,سبعين:70,تمانين:80,ثمانين:80,تسعين:90};
+const AS_H={ميه:100,مايه:100,مائه:100,ميت:100,ميتين:200,مئتين:200,مائتين:200,تلتميه:300,تلاتميه:300,ثلاثميه:300,ثلاثمائه:300,ربعميه:400,اربعميه:400,خمسميه:500,خمسمائه:500,ستميه:600,سبعميه:700,تمنميه:800,ثمانميه:800,تسعميه:900};
+const AS_K={الف:1000,الاف:1000,الفين:2000};
+/* تحويل النص إلى كلمات مع دمج الأرقام (أرقام أو كلمات) في رقم واحد */
+function asTok(t){
+  const raw=asN(t).split(' ').filter(Boolean),out=[];let acc=null;
+  const flush=()=>{if(acc){const n=acc.t+acc.c;out.push({w:String(n),n});acc=null}};
+  raw.forEach(w=>{
+    let v=null,kind='';
+    if(/^\d+(\.\d+)?$/.test(w)){v=+w;kind='d'}
+    else{const x=w.length>2?w.replace(/^و/,''):w;
+      for(const [M,k] of [[AS_U,'u'],[AS_T,'t'],[AS_H,'h'],[AS_K,'k']]){if(M[w]!=null){v=M[w];kind=k;break}if(M[x]!=null){v=M[x];kind=k;break}}}
+    if(v==null){if(w==='و'&&acc)return;flush();out.push({w});return}
+    if(kind==='d'){flush();out.push({w:String(v),n:v});return}
+    acc=acc||{t:0,c:0};
+    if(kind==='k'){if(v===1000){acc.t+=(acc.c||1)*1000;acc.c=0}else{acc.t+=v;acc.c=0}}else acc.c+=v;
+  });
+  flush();return out;
+}
+const AS_STOP=new Set('بيع ابيع بع بيعلي بعت اعمل عمل سجل سجلي ضيف اضف فاتوره جديده جديد لي ليا لو سمحت عاوز عايز عوز اريد ممكن من فضلك علي على عن عميل العميل ل لل للعميل لعميل قطعه قطع حته حتت وحده وحدات عدد كمان و مع ومعاهم ومعاه نقدي كاش اجل بالاجل فودافون انستا انستاباي بسعر سعر جنيه ج جنيها للسيد السيد الاستاذ استاذ يا باشا مديونيه سدد سداد حصل تحصيل قبض استلم خد اخد ادفع دفع مورد للمورد المورد مبلغ مصروف مصاريف كام باقي فاضل متوفر رصيد موجود عندي مخزون كميه الكميه صنف ايه اللي'.split(' '));
+const AS_PAGES={الخزينه:'cash',خزينه:'cash',العملاء:'c',عملاء:'c',الاجل:'cr',اجل:'cr',الموردين:'s',موردين:'s',الاصناف:'items',اصناف:'items',المخزن:'items',المخازن:'items',المصروفات:'exp',مصروفات:'exp',التقارير:'rpt',تقارير:'rpt',الفواتير:'inv',الارشيف:'inv',المشروعات:'proj',المشاريع:'proj',مشاريع:'proj',الاعدادات:'set',الجرد:'cnt',النواقص:'low',الرئيسيه:'home',الشراء:'buy',البيع:'sell',الصيانه:'ph'};
+const asPM=n=>/فودافون/.test(n)?'vc':/انستا/.test(n)?'ip':'cash';
+/* مطابقة الأسماء */
+function asVars(tokens){const S=new Set();tokens.forEach(w=>{S.add(w);if(/^لل.{3,}/.test(w))S.add(w.slice(2));if(/^ل.{3,}/.test(w))S.add(w.slice(1));if(/^ب.{3,}/.test(w))S.add(w.slice(1))});return S}
+function asParty(txt,types){
+  const toks=asVars(asN(txt).split(' ').filter(Boolean)),P=db.pt.filter(p=>types.includes(p.t));
+  const sc=P.map(p=>{const nt=asN(p.n).split(' ').filter(w=>w&&w.length>1);const mt=nt.filter(w=>toks.has(w)||toks.has(w.replace(/^ال/,''))).length;return {p,full:nt.length&&mt===nt.length,s:nt.length?mt/nt.length:0,mt}}).filter(x=>x.mt>0);
+  if(!sc.length)return null;
+  const full=sc.filter(x=>x.full);
+  if(full.length){const m=Math.max(...full.map(x=>x.mt)),b=full.filter(x=>x.mt===m);return b.length===1?{p:b[0].p}:{amb:b.map(x=>x.p)}}
+  const m=Math.max(...sc.map(x=>x.s)),b=sc.filter(x=>x.s===m);
+  return b.length===1?{p:b[0].p}:{amb:b.map(x=>x.p)};
+}
+function asItem(txt){
+  const q=asN(txt).split(' ').filter(w=>w&&!AS_STOP.has(w));if(!q.length)return null;
+  const all=db.items.map(i=>({i,n:asN(i.name)}));
+  const byCode=all.find(x=>(x.i.code)&&q.length===1&&asN(x.i.code)===q[0]);if(byCode)return {i:byCode.i};
+  let c=all.filter(x=>q.every(w=>x.n.includes(w)));
+  if(!c.length)c=all.filter(x=>q.every(w=>x.n.includes(w.replace(/^ال/,''))));
+  if(!c.length)return null;
+  const j=q.join(' ');
+  c.sort((a,b)=>(b.n===j)-(a.n===j)||(b.n.startsWith(j))-(a.n.startsWith(j))||a.n.length-b.n.length);
+  const top=c[0],tie=c.filter(x=>x.n===top.n||(x.n.length===top.n.length&&!top.n.startsWith(j)));
+  return c.length>1&&c[1].n!==top.n&&c[1].n.startsWith(j)&&top.n!==j?{i:top.i,alt:c.slice(1,4).map(x=>x.i)}:{i:top.i};
+}
+function asNumInName(ws,n){return db.items.some(i=>{const nm=asN(i.name),t=nm.split(' ');return t.includes(n)&&ws.every(w=>nm.includes(w))})}
+/* الفهم المحلي (بدون إنترنت) */
+function asRule(text){
+  const T=asN(text),tk=asTok(text),W=tk.map(x=>x.w).join(' ');
+  const pm=asPM(T);
+  const first=tk.find(x=>x.n!=null);
+  if(/^(افتح|روح|اذهب|وديني|ورني|اعرض|فتح)\s/.test(T)){
+    const pg=Object.keys(AS_PAGES).sort((a,b)=>b.length-a.length).find(k=>T.includes(k));
+    if(/فاتوره بيع|فاتوره البيع/.test(T))return {k:'open',t:'sell'};
+    if(/فاتوره شراء|فاتوره الشراء/.test(T))return {k:'open',t:'buy'};
+    if(pg)return {k:'open',t:AS_PAGES[pg]};
+  }
+  if(/(مصروف|مصاريف|صرفت|صرف)/.test(T)&&!/رصيد|كام/.test(T)){
+    if(!first)return {k:'none',msg:'مفهمتش المبلغ. قول مثلاً: سجل مصروف ٢٠٠ كهرباء'};
+    const cat=tk.filter(x=>x.n==null&&!AS_STOP.has(x.w)&&!/^(صرفت|صرف|ب|في|علي|على|فودافون|انستا|كاش|نقدي)$/.test(x.w)).map(x=>x.w).join(' ');
+    return {k:'expense',a:first.n,cat:cat||'مصروفات',m:pm};
+  }
+  if(/(^|\s)(سدد|سداد|حصل|تحصيل|قبض|استلم|استلمت|خد|اخد|ادفع|دفع|دفعت|سددلي|حصللي)(\s|$)/.test(T)&&!/مبيعات|رصيد/.test(T)){
+    const r=asParty(W,/مورد/.test(T)?['s']:['c','s']);
+    if(!r)return {k:'none',msg:'مش لاقي اسم العميل أو المورد. قول الاسم زي ما هو مسجل.'};
+    if(r.amb)return {k:'ambig',what:'party',list:r.amb,text};
+    if(!first)return {k:'none',msg:'مفهمتش المبلغ. قول مثلاً: سدد خمسمية جنيه عن '+r.p.n};
+    return {k:'collect',p:r.p.id,a:first.n,m:pm,note:'بأمر صوتي'};
+  }
+  if(/(^|\s)(بيع|ابيع|بع|بيعلي|بعت|فاتوره)(\s|$)/.test(T)){
+    const cu=asParty(W,['c']);if(cu&&cu.amb)return {k:'ambig',what:'party',list:cu.amb,text};
+    const cn=cu?asN(cu.p.n).split(' '):[],cv=cu?asVars(cn):new Set(),stopC=new Set(['عميل','العميل','للعميل']);
+    const segs=[];let cur={q:null,w:[],pr:null},prev='';
+    const push=()=>{if(cur.w.length||cur.q!=null)segs.push(cur);cur={q:null,w:[],pr:null}};
+    tk.forEach(x=>{
+      if(x.n!=null){
+        if(prev==='بسعر'||prev==='سعر'){cur.pr=x.n}
+        else if(cur.w.length&&asNumInName(cur.w,x.w))cur.w.push(x.w);
+        else if(cur.w.length){push();cur.q=x.n}
+        else if(cur.q==null)cur.q=x.n;else{push();cur.q=x.n}
+      }else{
+        const w=x.w;
+        if(w==='كمان'||w==='و'){if(cur.w.length)push()}
+        else if(cu&&(cn.includes(w)||cv.has(w)||cn.some(c=>c===w.replace(/^لل?/,''))))void 0;
+        else if(!AS_STOP.has(w)&&!stopC.has(w))cur.w.push(w);
+      }
+      prev=x.w;
+    });
+    push();
+    const S2=[];segs.forEach(s=>{if(!s.w.length&&s.q!=null&&S2.length&&S2[S2.length-1].q==null)S2[S2.length-1].q=s.q;else if(s.w.length)S2.push(s)});
+    const items=[],miss=[],alts=[];
+    S2.forEach(s=>{const r=asItem(s.w.join(' '));if(!r){miss.push(s.w.join(' '));return}items.push({id:r.i.id,n:r.i.name,q:Math.max(1,s.q||1),pr:s.pr});if(r.alt)alts.push({for:r.i.name,alt:r.alt.map(x=>x.name)})});
+    if(!items.length&&!miss.length)return {k:'open',t:'sell'};
+    return {k:'sell',cust:cu?cu.p.id:'',custN:cu?cu.p.n:'',items,miss,alts};
+  }
+  if(/مبيعات/.test(T)&&/(اليوم|النهارده|النهارد|دلوقتي)/.test(T))return {k:'sales'};
+  if(/(كام|رصيد|باقي|فاضل|متوفر|مخزون|عندي|موجود)/.test(T)&&/(باقي|فاضل|متوفر|مخزون|قطع|موجود|عندي)/.test(T)){
+    const r=asItem(W);if(r)return {k:'stock',i:r.i.id};
+  }
+  if(/(رصيد|كام علي|مديونيه|مستحق|حساب|عليه|عليها|ليه)/.test(T)){
+    const r=asParty(W,['c','s']);
+    if(r&&r.amb)return {k:'ambig',what:'party',list:r.amb,text};
+    if(r)return {k:'balance',p:r.p.id};
+    const it=asItem(W);if(it)return {k:'stock',i:it.i.id};
+  }
+  return {k:'none',msg:'مفهمتش الأمر. جرّب مثلاً: «بيع ٣ كابل ايفون للعميل أحمد» أو «سدد خمسمية عن أحمد» أو «سجل مصروف ٢٠٠ كهرباء».'};
+}
+
+/* ===== واجهة المساعد: يفهم بالذكاء الاصطناعي (Claude) ويستخدم أدوات البرنامج ===== */
+const asLS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+var asPL=[],asMsgs=[],asSold=null,asAmb=null;
+function asFab(){
+  let f=document.getElementById('asf');
+  if(!f){
+    f=document.createElement('button');f.id='asf';f.title='المساعد الصوتي';f.setAttribute('aria-label','المساعد الصوتي');
+    f.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg>';
+    f.onclick=asOpen;document.body.appendChild(f);
+    const p=document.createElement('div');p.id='asp';p.className='asp';
+    p.innerHTML=`<div class="asb"><div class="ash"><span>🎤 المساعد</span><span><button class="btn s g" onclick="asReset()">محادثة جديدة</button> <button class="btn s g" onclick="asClose()">إغلاق</button></span></div><div id="asl"></div>
+    <div class="asi"><textarea id="ast" rows="1" placeholder="اتكلم أو اكتب… (ممكن تستخدم ميكروفون كيبورد الموبايل)" autocomplete="off" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();asGo()}"></textarea><button class="btn" id="asm" onclick="asMic()" title="تحدث">🎤</button><button class="btn" onclick="asGo()">إرسال</button></div>
+    <details class="asd" id="asdt"><summary>⚙ إعدادات المساعد</summary><div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
+    <small style="color:var(--mu)">للفهم الكامل بأي صياغة (زي Claude بالظبط) أدخل مفتاح Anthropic API الخاص بك. يُحفظ على هذا الجهاز فقط، وكل أمر بيُحاسَب من حسابك. من غير مفتاح بيشتغل بالفهم المحلي المحدود.</small>
+    <input id="ask" type="password" placeholder="مفتاح API (sk-ant-…)" autocomplete="off"><input id="asmd" placeholder="اسم النموذج" autocomplete="off">
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="asv" onchange="asLS('as_voice',this.checked?'1':'0')"> النطق بالصوت لردود المساعد</label>
+    <button class="btn s" onclick="asSaveSet()">حفظ الإعدادات</button></div></details></div>`;
+    document.body.appendChild(p);
+  }
+  const ok=logged();f.style.display=ok?'flex':'none';if(!ok)asClose();
+}
+function asOpen(){
+  const p=$('#asp');p.classList.add('on');
+  $('#asv').checked=asLS('as_voice')!=='0';$('#ask').value=asLS('as_key')||'';$('#asmd').value=asLS('as_model')||'claude-sonnet-5-5';
+  const hasKey=!!asLS('as_key');
+  if(!$('#asl').children.length){
+    asSay(hasKey?'أهلًا! قول لي أي حاجة عايزها وأنا أنفّذها — زي بيع صنف، تحصيل من عميل، تسجيل مصروف، أو أسأل عن رصيد أو مخزون.':'أهلًا! أنا شغال دلوقتي بالفهم المحلي المحدود. <b>عشان أفهم أي صياغة زي Claude</b> فعّل الذكاء الاصطناعي من ⚙ إعدادات المساعد وحط مفتاحك.');
+    if(!hasKey)$('#asdt').open=true;
+  }
+  setTimeout(()=>$('#ast').focus(),50);
+}
+function asClose(){const p=$('#asp');if(p)p.classList.remove('on');if(asRec){try{asRec.stop()}catch(e){}asRec=null}try{speechSynthesis.cancel()}catch(e){}}
+function asReset(){asMsgs=[];asPL=[];asAmb=null;const L=$('#asl');if(L)L.innerHTML='';asOpen()}
+function asSaveSet(){asLS('as_key',$('#ask').value.trim());asLS('as_model',$('#asmd').value.trim()||'claude-sonnet-5-5');toast('تم حفظ إعدادات المساعد')}
+function asSay(h,c){const L=$('#asl');if(!L)return;const d=document.createElement('div');d.className='asm '+(c||'');d.innerHTML=h;L.appendChild(d);L.scrollTop=L.scrollHeight;return d}
+function asSpeak(t){
+  if(asLS('as_voice')==='0'||!window.speechSynthesis)return;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/<[^>]+>/g,' ').replace(/\s+/g,' '));u.lang='ar-EG';speechSynthesis.speak(u)}catch(e){}
+}
+function asBot(h,c){asSay(h,c);asSpeak(h)}
+function asMic(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return asSay('المتصفح ده مش بيدعم التعرف على الصوت. استخدم ميكروفون كيبورد الموبايل في الخانة، أو اكتب الأمر.','w');
+  if(asRec){try{asRec.stop()}catch(e){}return}
+  try{speechSynthesis.cancel()}catch(e){}
+  const r=new SR();r.lang='ar-EG';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;asRec=r;let done=false;
+  $('#asm').classList.add('rec');
+  r.onresult=e=>{let t='',fin=false;for(let k=0;k<e.results.length;k++){t+=e.results[k][0].transcript;if(e.results[k].isFinal)fin=true}$('#ast').value=t;if(fin&&!done){done=true;asGo()}};
+  r.onerror=e=>{const m={'not-allowed':'اسمح للمتصفح باستخدام الميكروفون.','service-not-allowed':'الميكروفون غير مسموح. (التعرف على الصوت يحتاج موقعًا آمنًا https أو localhost).','no-speech':'ما سمعتش حاجة، جرّب تاني.','network':'التعرف على الصوت محتاج إنترنت.'};asSay(m[e.error]||('تعذّر التعرف على الصوت ('+e.error+')'),'w')};
+  r.onend=()=>{asRec=null;const b=$('#asm');if(b)b.classList.remove('rec');if(!done&&$('#ast').value.trim()){done=true;asGo()}};
+  try{r.start()}catch(e){asRec=null;$('#asm').classList.remove('rec')}
+}
+function asGo(){
+  const t=$('#ast').value.trim();if(!t)return;$('#ast').value='';
+  asSay(esc(t),'u');asRun(t);
+}
+async function asRun(text){
+  if(asBusy)return;
+  const T=asN(text);
+  if(asPL.length){
+    if(/^(تمام|ايوه|اه|اها|نعم|نفذ|نفذها|اكد|تاكيد|موافق|ماشي|اوكي|اوك|اكيد|yes)(\s|$)/.test(T))return asOk();
+    if(/^(لا|الغاء|الغي|الغيها|وقف|بلاش|مش عايز|خلاص)(\s|$)/.test(T))return asNo();
+  }
+  asBusy=true;
+  const w=asSay('<span class="asw">…بفكر</span>','w');
+  try{
+    const key=asLS('as_key');
+    if(key){
+      try{await asAgent(text,key);if(w)w.remove();asBusy=false;return}
+      catch(e){if(w)w.remove();asSay('تعذّر الذكاء الاصطناعي: '+esc(e.message)+' — هستخدم الفهم المحلي.','w')}
+    }else if(w)w.remove();
+    asApply(asRule(text));
+  }catch(e){asSay('حصل خطأ غير متوقع: '+esc(e.message),'w')}
+  asBusy=false;
+}
+/* ---------- تنفيذ الأوامر (الفهم المحلي) ---------- */
+function asAsk(a){
+  asBot('في أكتر من اسم مطابق، تقصد مين؟<div class="row" style="margin-top:6px">'+a.list.map(p=>`<button class="btn s g" onclick="asPick('${p.id}')">${esc(p.n)}</button>`).join('')+'</div>','c');
+  asAmb=a;
+}
+function asPick(id){const p=db.pt.find(x=>x.id===id);if(!p||!asAmb)return;const t=asAmb.text+' '+p.n;asAmb=null;asSay(esc(p.n),'u');asApply(asRule(t))}
+function asApply(a){
+  if(a.k==='none')return asBot(esc(a.msg),'w');
+  if(a.k==='ambig')return asAsk(a);
+  if(a.k==='open'){if(!canTab(a.t))return asBot('مفيش عندك صلاحية الصفحة دي.','w');asBot('تمام، فتحت «'+esc(T[a.t][0])+'».');go(a.t);asClose();return}
+  if(a.k==='sell'){const r=asDoSell(a.cust,a.items);if(r.err)return asBot(esc(r.err),'w');asClose();toast('جهّزت الفاتورة — راجعها واضغط حفظ');asSpeak(r.msg);return}
+  if(a.k==='collect'){const r=asQueue({k:'collect',p:a.p,a:a.a,m:a.m,iv:a.iv||'',note:a.note});return r.err?asBot(esc(r.err),'w'):void 0}
+  if(a.k==='expense'){const r=asQueue({k:'expense',a:a.a,cat:a.cat,m:a.m});return r.err?asBot(esc(r.err),'w'):void 0}
+  if(a.k==='balance'){const p=db.pt.find(x=>x.id===a.p);if(!p)return asBot('مش لاقي الحساب.','w');const b=bal(p),cu=p.t==='c';return asBot(`رصيد <b>${esc(p.n)}</b>: <b>${m(Math.abs(b))}</b> — ${Math.abs(b)<0.005?'الحساب مسدد':(b>0?(cu?'مستحق عليه':'مستحق للمورد'):(cu?'له رصيد عندك (دفع زيادة)':'له عندك (دفعت زيادة)'))}.`)}
+  if(a.k==='stock'){const i=item(a.i);if(!i)return asBot('مش لاقي الصنف.','w');const W=S().wh,tot=(i.s||[]).reduce((x,y)=>x+(+y||0),0);return asBot(`<b>${esc(i.name)}</b>: المتاح ${f(tot)}${W.length>1?' ('+W.map((w,k)=>esc(w)+' '+f((i.s||[])[k]||0)).join('، ')+')':''}. سعر البيع ${f(i.p[0])}.`)}
+  if(a.k==='sales'){const s=asSales('today');return asBot(`مبيعات النهارده: <b>${m(s.total)}</b> في ${f(s.count)} فاتورة.`)}
+  asBot('مفهمتش الأمر.','w');
+}
+/* ---------- عمليات مشتركة (الفهم المحلي + الذكاء الاصطناعي) ---------- */
+function asDoSell(cust,items){
+  if(!can('sell'))return {err:'مفيش عندك صلاحية إنشاء فواتير بيع.'};
+  const L=(items||[]).filter(x=>item(x.id));
+  if(!L.length)return {err:'مفيش أصناف صالحة للفاتورة.'};
+  if(ED){cart[ED.t]=[];ED=null}
+  go('sell');
+  const cn=cust?db.pt.find(p=>p.id===cust&&p.t==='c'):null;
+  if(cn&&$('#dp')){$('#dp').value=cn.id;$('#dp').dispatchEvent(new Event('change'))}
+  const ok=[],bad=[];
+  L.forEach(x=>{const i=item(x.id),q=Math.max(1,+x.q||1),pr=(x.pr!=null&&x.pr!==''&&can('price'))?+x.pr:null;(addI('s',i,q,pr)?ok:bad).push(q+' '+i.name)});
+  asSold=true;
+  return {msg:'جهّزت فاتورة بيع'+(cn?' للعميل '+cn.n:'')+(ok.length?' فيها '+ok.join('، '):'')+(bad.length?'. لم تُضف (الكمية أكبر من المتاح): '+bad.join('، '):'')+'. راجعها واضغط حفظ.',added:ok,rejected:bad,customer:cn?cn.n:'عميل نقدي'};
+}
+function asSales(per){
+  const now=new Date(),t0=per==='month'?monthStart():per==='week'?new Date(now.getFullYear(),now.getMonth(),now.getDate()-6):new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const L=db.inv.filter(v=>v.type==='s'&&new Date(v.date)>=t0);
+  const r={count:L.length,total:Math.round(L.reduce((x,v)=>x+(+v.tot||0),0)*100)/100};
+  if(canC())r.profit=Math.round(L.reduce((x,v)=>x+prf(v),0)*100)/100;
+  return r;
+}
+/* أي عملية مالية بتتحط في طابور وتحتاج تأكيد من المستخدم قبل التنفيذ */
+function asQueue(a){
+  if(a.k==='collect'||a.k==='expense'){if(!can('cash'))return {err:'مفيش عندك صلاحية الخزينة.'}}
+  let html='';
+  if(a.k==='collect'){
+    const p=db.pt.find(x=>x.id===a.p);if(!p||(p.t!=='c'&&p.t!=='s'))return {err:'الحساب غير موجود.'};
+    if(!(+a.a>0))return {err:'المبلغ غير صحيح.'};
+    if(!['cash','vc','ip'].includes(a.m))a.m='cash';
+    const cu=p.t==='c',b=bal(p);
+    if(a.iv){const x=cInvOpen(p.id,'').find(y=>y.v.id===a.iv);if(!x)return {err:'الفاتورة غير متاحة للسداد.'};if(a.a>x.rem+0.004)return {err:'المبلغ أكبر من المتبقي على الفاتورة ('+f(x.rem)+').'}}
+    html=`${cu?'تحصيل من العميل':'دفع للمورد'} <b>${esc(p.n)}</b>: <b>${m(a.a)}</b> — ${PMN[a.m]}${a.iv?' — على فاتورة '+f((db.inv.find(v=>v.id===a.iv)||{}).no):''}<br><small>رصيده الحالي ${m(b)} ← بعد العملية ${m(b-a.a)}</small>${cu&&a.a>b+0.004?'<br><b style="color:var(--dg)">⚠ المبلغ أكبر من المستحق عليه</b>':''}`;
+  }else if(a.k==='expense'){
+    if(!(+a.a>0))return {err:'المبلغ غير صحيح.'};
+    if(!['cash','vc','ip'].includes(a.m))a.m='cash';
+    html=`تسجيل مصروف: <b>${esc(a.cat||'مصروفات')}</b> بمبلغ <b>${m(a.a)}</b> — ${PMN[a.m]}`;
+  }else if(a.k==='party'){
+    if(!can('pt'))return {err:'مفيش عندك صلاحية إضافة عملاء وموردين.'};
+    if(!(a.n||'').trim())return {err:'الاسم مطلوب.'};
+    html=`إضافة ${a.t==='s'?'مورد':'عميل'} جديد: <b>${esc(a.n)}</b>${a.ph?' — '+esc(a.ph):''}`;
+  }else return {err:'أمر غير معروف.'};
+  const id='q'+Date.now()+Math.floor(Math.random()*1e4);asPL.push({id,a});
+  asBot(html+`<div class="row" style="margin-top:6px"><button class="btn s" onclick="asOk('${id}')">✅ تأكيد</button><button class="btn s g" onclick="asNo('${id}')">إلغاء</button></div>`,'c');
+  return {ok:true};
+}
+function asNo(id){
+  if(!asPL.length)return;
+  const n=id?asPL.filter(x=>x.id===id).length:asPL.length;asPL=id?asPL.filter(x=>x.id!==id):[];
+  if(n)asBot('تمام، لغيت الأمر.');
+}
+function asOk(id){
+  const L=id?asPL.filter(x=>x.id===id):asPL.slice();if(!L.length)return;
+  asPL=asPL.filter(x=>!L.includes(x));
+  L.forEach(({a})=>{
+    if(a.k==='party'){
+      if(!can('pt'))return asBot('مفيش عندك صلاحية.','w');
+      db.pt.push({id:uid(),t:a.t==='s'?'s':'c',n:a.n.trim(),ph:a.ph||'',o:0});sv();render();asBot('تمت إضافة <b>'+esc(a.n)+'</b>.');return;
+    }
+    if(!can('cash'))return asBot('مفيش عندك صلاحية الخزينة.','w');
+    if(a.k==='collect'){
+      const p=db.pt.find(x=>x.id===a.p);if(!p)return;const cu=p.t==='c';
+      db.cash.push({id:uid(),date:new Date().toISOString(),k:cu?'r':'p',a:+a.a,in:cu,m:a.m||'cash',pt:p.id,iv:cu?(a.iv||''):'',note:a.note||'بأمر صوتي',by:whoN()});
+      sv();render();asBot(`تم ${cu?'تسجيل التحصيل':'تسجيل الدفع'}. رصيد <b>${esc(p.n)}</b> دلوقتي ${m(bal(p))}.`);
+    }else if(a.k==='expense'){
+      db.cash.push({id:uid(),date:new Date().toISOString(),k:'x',a:+a.a,in:false,m:a.m||'cash',pt:'',cat:a.cat||'مصروفات',note:'',by:whoN()});
+      sv();render();asBot('تم تسجيل المصروف.');
+    }
+  });
+}
+/* ---------- المساعد الذكي: Claude + أدوات البرنامج ---------- */
+const AS_TOOLS=[
+ {name:'search_items',description:'ابحث عن أصناف بالاسم أو الكود. يرجع الرصيد والأسعار. استخدمها دايمًا قبل البيع للحصول على item_id الصحيح.',input_schema:{type:'object',properties:{query:{type:'string'}},required:['query']}},
+ {name:'search_parties',description:'ابحث عن عميل أو مورد بالاسم. يرجع party_id والنوع (c عميل / s مورد) والرصيد المستحق.',input_schema:{type:'object',properties:{query:{type:'string'},type:{type:'string',enum:['c','s','any']}},required:['query']}},
+ {name:'party_open_invoices',description:'فواتير بيع العميل التي عليها مبلغ متبقٍ (للسداد على فاتورة بعينها).',input_schema:{type:'object',properties:{party_id:{type:'string'}},required:['party_id']}},
+ {name:'prepare_sale',description:'يفتح شاشة فاتورة بيع ويملأها (العميل والأصناف). لا يحفظ الفاتورة؛ المستخدم يراجع ويحفظ بنفسه.',input_schema:{type:'object',properties:{customer_id:{type:'string',description:'فارغ = عميل نقدي'},items:{type:'array',items:{type:'object',properties:{item_id:{type:'string'},qty:{type:'number'},price:{type:'number',description:'اختياري: سعر مخصص للقطعة'}},required:['item_id','qty']}}},required:['items']}},
+ {name:'collect_payment',description:'تحصيل مبلغ من عميل (أو سداد لمورد حسب نوع الحساب). يظهر للمستخدم طلب تأكيد ولا يُنفَّذ قبل موافقته. التحصيل بدون invoice_id يتوزع تلقائيًا على أقدم فاتورة مستحقة.',input_schema:{type:'object',properties:{party_id:{type:'string'},amount:{type:'number'},method:{type:'string',enum:['cash','vc','ip']},invoice_id:{type:'string'},note:{type:'string'}},required:['party_id','amount']}},
+ {name:'add_expense',description:'تسجيل مصروف. يحتاج تأكيد المستخدم.',input_schema:{type:'object',properties:{amount:{type:'number'},category:{type:'string'},method:{type:'string',enum:['cash','vc','ip']}},required:['amount','category']}},
+ {name:'add_party',description:'إضافة عميل أو مورد جديد. يحتاج تأكيد المستخدم.',input_schema:{type:'object',properties:{name:{type:'string'},type:{type:'string',enum:['c','s']},phone:{type:'string'}},required:['name','type']}},
+ {name:'sales_summary',description:'ملخص المبيعات.',input_schema:{type:'object',properties:{period:{type:'string',enum:['today','week','month']}},required:['period']}},
+ {name:'open_page',description:'فتح صفحة في البرنامج.',input_schema:{type:'object',properties:{page:{type:'string',enum:['home','sell','buy','items','c','cr','s','cash','exp','inv','rpt','proj','cnt','low','set']}},required:['page']}}
+];
+function asScore(q,name){const t=asN(q).split(' ').filter(w=>w.length>1),n=asN(name);if(!t.length)return 0;const hit=t.filter(w=>n.includes(w)||n.includes(w.replace(/^ال/,''))).length;return hit===t.length?10+hit:hit/t.length}
+function asTool(nm,x){
+  try{
+  if(nm==='search_items'){
+    const r=db.items.map(i=>({i,s:asScore(x.query,i.name+' '+(i.code||''))})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s).slice(0,8);
+    return r.map(({i})=>({item_id:i.id,name:i.name,code:i.code||'',stock_total:(i.s||[]).reduce((a,b)=>a+(+b||0),0),prices:S().pl.map((n,k)=>n+': '+i.p[k]).join(' | ')}));
+  }
+  if(nm==='search_parties'){
+    const ty=x.type==='c'||x.type==='s'?x.type:'';
+    return db.pt.filter(p=>!ty||p.t===ty).map(p=>({p,s:asScore(x.query,p.n)})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s).slice(0,8).map(({p})=>({party_id:p.id,name:p.n,type:p.t==='c'?'عميل':'مورد',phone:p.ph||'',balance:Math.round(bal(p)*100)/100,note:p.t==='c'?'الرصيد الموجب = مستحق على العميل':'الرصيد الموجب = مستحق للمورد'}));
+  }
+  if(nm==='party_open_invoices'){
+    const p=db.pt.find(y=>y.id===x.party_id);if(!p)return {error:'الحساب غير موجود'};
+    return cInvOpen(p.id,'').map(o=>({invoice_id:o.v.id,number:o.v.no,date:ymd(o.v.date),total:o.v.tot,remaining:o.rem}));
+  }
+  if(nm==='prepare_sale'){
+    const r=asDoSell(x.customer_id||'',(x.items||[]).map(o=>({id:o.item_id,q:o.qty,pr:o.price})));
+    return r.err?{error:r.err}:{ok:true,summary:r.msg,customer:r.customer,added:r.added,rejected:r.rejected};
+  }
+  if(nm==='collect_payment'){const r=asQueue({k:'collect',p:x.party_id,a:+x.amount,m:x.method||'cash',iv:x.invoice_id||'',note:x.note||'بأمر صوتي'});return r.err?{error:r.err}:{ok:true,status:'تم عرض طلب التأكيد على المستخدم ولم يُنفَّذ بعد'}}
+  if(nm==='add_expense'){const r=asQueue({k:'expense',a:+x.amount,cat:x.category,m:x.method||'cash'});return r.err?{error:r.err}:{ok:true,status:'تم عرض طلب التأكيد على المستخدم ولم يُنفَّذ بعد'}}
+  if(nm==='add_party'){const r=asQueue({k:'party',n:x.name,t:x.type,ph:x.phone||''});return r.err?{error:r.err}:{ok:true,status:'تم عرض طلب التأكيد على المستخدم ولم يُنفَّذ بعد'}}
+  if(nm==='sales_summary')return asSales(x.period||'today');
+  if(nm==='open_page'){if(!T[x.page])return {error:'صفحة غير معروفة'};if(!canTab(x.page))return {error:'لا توجد صلاحية'};go(x.page);return {ok:true,opened:T[x.page][0]}}
+  return {error:'أداة غير معروفة'};
+  }catch(e){return {error:String(e.message||e)}}
+}
+function asSys(){
+  const u=usr();
+  return `أنت مساعد صوتي ذكي داخل برنامج إدارة محل (مبيعات ومخزون وعملاء وخزينة). تتكلم بالعامية المصرية باختصار ووضوح.
+المستخدم بيتكلم بالصوت، فالنص ممكن يكون فيه أخطاء تفريغ في الأسماء — استنتج المقصود، واستخدم search_items / search_parties للتأكد من الأسماء قبل أي إجراء.
+قواعد:
+- لا تخترع معرفات؛ خدها من نتائج البحث فقط.
+- لو الاسم غامض (أكتر من نتيجة قريبة) اسأل المستخدم سؤال قصير بدل ما تخمّن.
+- البيع: استخدم prepare_sale (بيجهّز الفاتورة ولا يحفظها). التحصيل/السداد/المصروف/إضافة حساب: الأدوات بتعرض للمستخدم زرار تأكيد، فبعد استدعائها قل فقط إنك جهّزت الطلب وبانتظار تأكيده — لا تقل إنه تم.
+- لا تعرض تكلفة الشراء أو الأرباح إلا لو سُئلت (متاحة فقط لو معاه صلاحية).
+- عملة البرنامج: ${S().cur||'ج'}. المخازن: ${S().wh.join('، ')}. قوائم الأسعار: ${S().pl.join('، ')}.
+- التاريخ اليوم: ${ymd(new Date())}. المستخدم: ${u?u.n:''}.
+- ردودك قصيرة (جملة أو جملتين) لأنها بتتقرأ بصوت.`;
+}
+async function asAgent(text,key){
+  asSold=null;
+  asMsgs.push({role:'user',content:text});
+  while(asMsgs.length>30)asMsgs.shift();
+  while(asMsgs.length&&!(asMsgs[0].role==='user'&&typeof asMsgs[0].content==='string'))asMsgs.shift();
+  for(let step=0;step<8;step++){
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:asLS('as_model')||'claude-sonnet-5-5',max_tokens:1024,system:asSys(),tools:AS_TOOLS,messages:asMsgs})});
+    if(!r.ok){let m='';try{m=((await r.json()).error||{}).message||''}catch(e){}asMsgs.pop();throw new Error(r.status===401?'المفتاح غير صحيح':r.status===429?'تجاوزت الحد المسموح، جرّب بعد شوية':('خطأ '+r.status+(m?' — '+m:'')))}
+    const d=await r.json();asMsgs.push({role:'assistant',content:d.content});
+    const uses=(d.content||[]).filter(b=>b.type==='tool_use');
+    if(d.stop_reason==='tool_use'&&uses.length){
+      asMsgs.push({role:'user',content:uses.map(b=>({type:'tool_result',tool_use_id:b.id,content:JSON.stringify(asTool(b.name,b.input||{}))}))});
+      continue;
+    }
+    const t=(d.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('\n').trim();
+    if(t)asBot(esc(t).replace(/\n/g,'<br>'));
+    if(asSold){asClose();toast('جهّزت الفاتورة — راجعها واضغط حفظ')}
+    return;
+  }
+  asBot('الأمر طلب خطوات كتير، جرّب تقسّمه.','w');
+}
+
 function go(t){if(ED&&t!==(ED.t==='s'?'sell':'buy')){cart[ED.t]=[];ED=null}tab=t;if(t!=='sell')crMode=0;crQ='';crOpen='';stm=null;sp='';spe='';ptq='';cq='';cf='';cpm='';cmo='cur';cmm='';cbm='cur';cbmm='';cbd=false;cbn=100;xpe='';lgOn='';aed='';tce='';tae='';payf=null;pk=null;ce='';xe='';rje='';rjd='';rjs='';rjr='';ivm='cur';imv='';render();window.scrollTo(0,0)}
-function render(){ivC=null;
+function render(){ivC=null;asFab();
   const ok=logged();$('header').style.display=ok?'':'none';document.body.classList.toggle('auth',!ok);
   if(!ok){$('#main').innerHTML=vLogin();$('#ntf').style.display='none';$('#pjp').style.display='none';return}
   autoPunch();
