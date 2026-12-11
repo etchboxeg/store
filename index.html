@@ -349,6 +349,7 @@ function render(){
   const need=PT[tab];
   $('#main').innerHTML=(need&&!canTab(tab))?'<div class="panel empty">ليس لديك صلاحية فتح هذه الشاشة. تواصل مع مدير النظام.</div>':T[tab][1]();popIncoming();popP();
   if(tab==='sell'||tab==='buy')upT();
+  if(tab==='sell')sdRef();
   rjMdl();
   if(tab==='srch')setTimeout(()=>{const e=$('#gqi');if(e){e.focus();const v=e.value;e.value='';e.value=v}},0);
 }
@@ -930,27 +931,29 @@ function saveQX(){
   if(a<=0)return toast('اكتب مبلغ المصروف');
   db.cash.push({id:uid(),date:new Date().toISOString(),k:'x',a,in:false,m:V('qxm')||'cash',pt:'',cat,note:'',by:whoN()});
   sv();toast('تم تسجيل المصروف');
-  const e=$('#sdn');if(e)e.outerHTML=sideH();
+  const e=$('#sdn');if(e)e.outerHTML=sideH(true);
 }
-function sdDay(){
-  const e=$('#dtm');let v=e&&e.value;
-  if(!v){const iv=(typeof ED!=='undefined'&&ED)?db.inv.find(x=>x.id===ED.id):null;v=toLoc(iv?iv.date:new Date())}
+function sdDay(live){
+  /* live=true: بعد ما الصفحة اترسمت (نقرأ خانة التاريخ الحالية). وإلا (وقت الرسم) خانة التاريخ لسه فيها قيمة الفاتورة السابقة فنعتمد على الفاتورة المفتوحة نفسها */
+  let v='';
+  if(live){const e=$('#dtm');v=e&&e.value}
+  if(!v){const iv=ED?db.inv.find(x=>x.id===ED.id):null;v=(otF&&otF.dtm)||toLoc(iv?iv.date:new Date())}
   const d=new Date(v);return isNaN(d)?new Date():d;
 }
 function sdRef(){
   const e=$('#sdn');if(!e)return;
   const ids=['qxc','qxa','qxm'],keep=ids.map(i=>{const x=$('#'+i);return x?x.value:null}),act=document.activeElement&&document.activeElement.id;
-  e.outerHTML=sideH();
+  e.outerHTML=sideH(true);
   ids.forEach((i,k)=>{const x=$('#'+i);if(x&&keep[k]!==null)x.value=keep[k]});
   if(act&&ids.includes(act)){const x=$('#'+act);if(x)x.focus()}
 }
-function sideH(){
+function sideH(live){
   const canS=can('rpt')||can('sell'),canP=can('phones'),canX=can('cash');
   if(!canS&&!canP&&!canX)return '';
   const tdS=new Date().toDateString(),td=ymd(new Date());
   const row=(a,b,bold)=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--bd)${bold?';font-weight:800':''}"><span>${a}</span><span>${b}</span></div>`;
   let h='';
-  const SDd=sdDay(),sdS=SDd.toDateString(),sdY=ymd(SDd),sdT=sdY===td;
+  const SDd=sdDay(live),sdS=SDd.toDateString(),sdY=ymd(SDd),sdT=sdY===td;
   const ts=db.inv.filter(v=>v.type==='s'&&new Date(v.date).toDateString()===sdS);
   const iv=ts.reduce((a,v)=>a+v.tot,0),rs=canP?rjSalesD(sdY):0;
   const byI={},byR={};Object.keys(PMN).forEach(k=>{byI[k]=0;byR[k]=0});
@@ -959,7 +962,7 @@ function sideH(){
   if(canP)RJL().forEach(j=>{if(j.sl&&j.sl.date===sdY){const k=PMN[j.sl.pm]?j.sl.pm:'cash';byR[k]+=rjEff(j)}});
   const unp=iv-paid;
   const mrows=Object.entries(PMN).map(([k,n])=>row(n+(canP&&byR[k]?`<br><small style="color:var(--mu);font-weight:400">فواتير ${m(byI[k])} + صيانة ${m(byR[k])}</small>`:''),m(byI[k]+byR[k]))).join('')+(unp>0.009?row('آجل (غير محصّل)',m(unp)):'');
-  if(canS||canP)h+=`<div class="panel"><h3>${sdT?'إجمالي مبيعات اليوم':'إجمالي مبيعات يوم <bdi>'+sdY+'</bdi>'}</h3>${row('فواتير البيع ('+f(ts.length)+')',m(iv))}${canP?row('مبيعات الصيانة<br><small style="color:var(--mu);font-weight:400">شراء آجل: المبلغ كامل — شراء نقدي: الربح فقط</small>',m(rs)):''}${row('الإجمالي',m(iv+rs),1)}<div style="margin-top:10px;font-weight:800">حسب طريقة الدفع</div>${mrows}</div>`;
+  if(canS||canP)h+=`<div class="panel"><h3>${sdT?'إجمالي مبيعات اليوم':'إجمالي مبيعات يوم <bdi>'+sdY+'</bdi>'}</h3>${sdT?'':'<div style="font-size:12px;color:var(--mu);margin:-6px 0 6px">بتاريخ الفاتورة المفتوحة</div>'}${row('فواتير البيع ('+f(ts.length)+')',m(iv))}${canP?row('مبيعات الصيانة<br><small style="color:var(--mu);font-weight:400">شراء آجل: المبلغ كامل — شراء نقدي: الربح فقط</small>',m(rs)):''}${row('الإجمالي',m(iv+rs),1)}<div style="margin-top:10px;font-weight:800">حسب طريقة الدفع</div>${mrows}</div>`;
   if(canX){
     const XL=db.cash.filter(c=>c.k==='x'&&ymd(c.date)===td).slice().reverse();
     h+=`<div class="panel"><h3>مصروفات اليوم — ${m(xSum(XL))}</h3><div style="display:grid;gap:8px"><input id="qxc" list="qxl" placeholder="البند (مثال: مواصلات)" autocomplete="off"><datalist id="qxl">${opts(xcats(),c=>`<option>${esc(c)}</option>`)}</datalist><input id="qxa" type="number" min="0" step="any" placeholder="المبلغ"><select id="qxm" title="طريقة الدفع">${pmo()}</select></div><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn" onclick="saveQX()">إضافة مصروف</button><button class="btn s g" onclick="go('exp')">كل المصروفات</button></div>${XL.slice(0,4).map(c=>row(esc(c.cat||c.note||'—'),m(c.a))).join('')}</div>`;
@@ -994,10 +997,13 @@ function otLoad(t,sl){
 function otShow(){const a=document.querySelector('#otb .otc.on');if(a&&a.scrollIntoView)try{a.scrollIntoView({inline:'nearest',block:'nearest'})}catch(e){}}
 function otApply(){
   otShow();
-  if(!otF)return;const f=otF;otF=null;
-  ['dp','pm','dd','pd','dn'].forEach(id=>{const e=$('#'+id);if(e&&f[id]!==null&&f[id]!==undefined)e.value=f[id]});
-  if(f.dtm){const e=$('#dtm');if(e&&!e.disabled)e.value=f.dtm}
-  if($('#tt')){upT()}
+  if(otF){
+    const f=otF;otF=null;
+    ['dp','pm','dd','pd','dn'].forEach(id=>{const e=$('#'+id);if(e&&f[id]!==null&&f[id]!==undefined)e.value=f[id]});
+    if(f.dtm){const e=$('#dtm');if(e&&!e.disabled)e.value=f.dtm}
+    if($('#tt')){upT()}
+  }
+  sdRef();
 }
 /* عند مغادرة صفحة البيع/الشراء: احفظ الفاتورة المفتوحة في تبويبها وفضّي المتغيرات الحية */
 function otLeave(dest){
