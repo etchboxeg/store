@@ -801,7 +801,7 @@ function srchRes(){
   }
   if(canTab('cash')){
     const iv=c=>c.v?db.inv.find(x=>x.id===c.v):null;
-    const L=sFind(db.cash.filter(c=>c.k!=='b').slice().reverse(),Q,c=>[[KNc[c.k]||'',2],[c.pt?pn(c.pt):(c.k==='s'&&iv(c)?pn(iv(c).pt,'s'):''),3],[c.note||'',3],[c.cat||'',3],[PMN[c.m||'cash'],1],[String(c.a),2],[dt(c.date),1]]);
+    const L=sFind(db.cash.filter(c=>c.k!=='b'&&!xHide(c)).slice().reverse(),Q,c=>[[KNc[c.k]||'',2],[c.pt?pn(c.pt):(c.k==='s'&&iv(c)?pn(iv(c).pt,'s'):''),3],[c.note||'',3],[c.cat||'',3],[PMN[c.m||'cash'],1],[String(c.a),2],[dt(c.date),1]]);
     sec('حركات الخزينة',L.length,L.slice(0,LIM).map(c=>row(gr(['cash']),KNc[c.k]+' — '+esc(c.pt?pn(c.pt):(c.k==='s'&&iv(c)?pn(iv(c).pt,'s'):'')),dtt(c.date)+(c.note?' — '+esc(c.note):'')+(c.m&&c.m!=='cash'?' — '+PMN[c.m]:''),(c.in?'+':'−')+f(c.a))),gr(['cash']));
   }
   if(canTab('ph')){
@@ -887,13 +887,15 @@ function vSrch(){
 /* فواتير البيع والشراء */
 /* ===== المصروفات اليومية ===== */
 const XCATS=['إيجار','كهرباء ومياه','رواتب وأجور','مواصلات ونقل','بوفيه وضيافة','نظافة','صيانة وإصلاحات','اتصالات وإنترنت','دعاية وإعلان','نثريات'];
-const xcats=()=>[...new Set([...XCATS,...db.cash.filter(c=>c.k==='x').map(c=>c.cat||'').filter(Boolean)])];
+const xcats=()=>[...new Set([...XCATS.filter(x=>x!=='رواتب وأجور'||(usr()&&usr().a)),...db.cash.filter(c=>c.k==='x'&&!xHide(c)).map(c=>c.cat||'').filter(Boolean)])];
 const xIn=c=>{const d=ymd(c.date),td=ymd(new Date());return xf==='all'||(xf==='today'?d===td:xf==='month'?d.slice(0,7)===td.slice(0,7):xf.length===7?d.slice(0,7)===xf:d===xf)};
 const xLab=()=>xf==='all'?'كل الفترات':xf==='today'?'اليوم':xf==='month'?'هذا الشهر':xf.length===7?'شهر '+ivLab(xf):'يوم '+xf;
 const xSum=L=>L.reduce((a,c)=>a+(+c.a||0),0);
+/* يوميات وأجور المستخدمين والفنيين (حركات سداد الرواتب) تظهر للمدير فقط */
+const xHide=c=>!!(c&&c.sal)&&!(usr()&&usr().a);
 function vExp(){
   const E=xpe?db.cash.find(c=>c.id===xpe&&c.k==='x'&&!c.v):null;if(xpe&&!E)xpe='';
-  const td=ymd(new Date()),X=db.cash.filter(c=>c.k==='x');
+  const td=ymd(new Date()),X=db.cash.filter(c=>c.k==='x'&&!xHide(c));
   const tdL=X.filter(c=>ymd(c.date)===td),moL=X.filter(c=>ymd(c.date).slice(0,7)===td.slice(0,7));
   const L=X.filter(xIn).sort((a,b)=>new Date(b.date)-new Date(a.date)),tot=xSum(L);
   const byM={},byC={};L.forEach(c=>{const k=c.m||'cash',n=c.cat||c.note||'بدون بند';byM[k]=(byM[k]||0)+(+c.a||0);byC[n]=(byC[n]||0)+(+c.a||0)});
@@ -929,8 +931,9 @@ function saveQX(){
   const a=+V('qxa')||0,cat=V('qxc').trim();
   if(!cat)return toast('اكتب البند');
   if(a<=0)return toast('اكتب مبلغ المصروف');
-  db.cash.push({id:uid(),date:new Date().toISOString(),k:'x',a,in:false,m:V('qxm')||'cash',pt:'',cat,note:'',by:whoN()});
-  sv();toast('تم تسجيل المصروف');
+  const Y=ymd(sdDay(true)),iso=Y===ymd(new Date())?new Date().toISOString():new Date(Y+'T12:00:00').toISOString();
+  db.cash.push({id:uid(),date:iso,k:'x',a,in:false,m:V('qxm')||'cash',pt:'',cat,note:'',by:whoN()});
+  sv();toast(Y===ymd(new Date())?'تم تسجيل المصروف':'تم تسجيل المصروف بتاريخ '+Y);
   const e=$('#sdn');if(e)e.outerHTML=sideH(true);
 }
 function sdDay(live){
@@ -964,12 +967,12 @@ function sideH(live){
   const mrows=Object.entries(PMN).map(([k,n])=>row(n+(canP&&byR[k]?`<br><small style="color:var(--mu);font-weight:400">فواتير ${m(byI[k])} + صيانة ${m(byR[k])}</small>`:''),m(byI[k]+byR[k]))).join('')+(unp>0.009?row('آجل (غير محصّل)',m(unp)):'');
   if(canS||canP)h+=`<div class="panel"><h3>${sdT?'إجمالي مبيعات اليوم':'إجمالي مبيعات يوم <bdi>'+sdY+'</bdi>'}</h3>${sdT?'':'<div style="font-size:12px;color:var(--mu);margin:-6px 0 6px">بتاريخ الفاتورة المفتوحة</div>'}${row('فواتير البيع ('+f(ts.length)+')',m(iv))}${canP?row('مبيعات الصيانة<br><small style="color:var(--mu);font-weight:400">شراء آجل: المبلغ كامل — شراء نقدي: الربح فقط</small>',m(rs)):''}${row('الإجمالي',m(iv+rs),1)}<div style="margin-top:10px;font-weight:800">حسب طريقة الدفع</div>${mrows}</div>`;
   if(canX){
-    const XL=db.cash.filter(c=>c.k==='x'&&ymd(c.date)===td).slice().reverse();
-    h+=`<div class="panel"><h3>مصروفات اليوم — ${m(xSum(XL))}</h3><div style="display:grid;gap:8px"><input id="qxc" list="qxl" placeholder="البند (مثال: مواصلات)" autocomplete="off"><datalist id="qxl">${opts(xcats(),c=>`<option>${esc(c)}</option>`)}</datalist><input id="qxa" type="number" min="0" step="any" placeholder="المبلغ"><select id="qxm" title="طريقة الدفع">${pmo()}</select></div><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn" onclick="saveQX()">إضافة مصروف</button><button class="btn s g" onclick="go('exp')">كل المصروفات</button></div>${XL.slice(0,4).map(c=>row(esc(c.cat||c.note||'—'),m(c.a))).join('')}</div>`;
+    const XL=db.cash.filter(c=>c.k==='x'&&!xHide(c)&&ymd(c.date)===sdY).slice().reverse();
+    h+=`<div class="panel"><h3>${sdT?'مصروفات اليوم':'مصروفات يوم <bdi>'+sdY+'</bdi>'} — ${m(xSum(XL))}</h3>${sdT?'':'<div style="font-size:12px;color:var(--mu);margin:-6px 0 8px">بتاريخ الفاتورة المفتوحة — المصروف الجديد هيتسجل بنفس التاريخ</div>'}<div style="display:grid;gap:8px"><input id="qxc" list="qxl" placeholder="البند (مثال: مواصلات)" autocomplete="off"><datalist id="qxl">${opts(xcats(),c=>`<option>${esc(c)}</option>`)}</datalist><input id="qxa" type="number" min="0" step="any" placeholder="المبلغ"><select id="qxm" title="طريقة الدفع">${pmo()}</select></div><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn" onclick="saveQX()">${sdT?'إضافة مصروف':'إضافة مصروف لهذا اليوم'}</button><button class="btn s g" onclick="go('exp')">كل المصروفات</button></div>${XL.slice(0,4).map(c=>row(esc(c.cat||c.note||'—'),m(c.a))).join('')}</div>`;
   }
   if(canP){
     const L=RJL(),n=st=>L.filter(j=>j.st===st).length;
-    h+=`<div class="panel"><h3>مواقف صيانة الهاتف</h3>${row('في المخزن',f(n('stock')))}${row('بانتظار استلام العميل',f(n('sold')))}${row('بيع اليوم',f(L.filter(j=>j.sl&&j.sl.date===td).length))}${row('استلمها العميل اليوم',f(L.filter(j=>j.rc&&j.rc.date===td).length))}${row('مرتجع اليوم للمورد',f(L.filter(j=>j.rt&&j.rt.date===td).length))}</div>`;
+    h+=`<div class="panel"><h3>مواقف صيانة الهاتف</h3>${sdT?'':'<div style="font-size:12px;color:var(--mu);margin:-6px 0 6px">حركة يوم <bdi>'+sdY+'</bdi> (بتاريخ الفاتورة المفتوحة) — المخزون الحالي كما هو الآن</div>'}${row(sdT?'في المخزن':'في المخزن (حالياً)',f(n('stock')))}${row(sdT?'بانتظار استلام العميل':'بانتظار استلام العميل (حالياً)',f(n('sold')))}${row(sdT?'بيع اليوم':'بيع يوم '+sdY,f(L.filter(j=>j.sl&&j.sl.date===sdY).length))}${row(sdT?'استلمها العميل اليوم':'استلمها العميل يوم '+sdY,f(L.filter(j=>j.rc&&j.rc.date===sdY).length))}${row(sdT?'مرتجع اليوم للمورد':'مرتجع يوم '+sdY+' للمورد',f(L.filter(j=>j.rt&&j.rt.date===sdY).length))}</div>`;
     const P=rjPend().sort((a,b)=>((a.sl&&a.sl.date)||'')<((b.sl&&b.sl.date)||'')?-1:1);
     h+=`<div class="panel"><h3>أجهزة لم تُسلَّم للعميل (${f(P.length)})</h3>${P.length?opts(P.slice(0,8),j=>`<div style="padding:8px 0;border-top:1px solid var(--bd)"><b>${esc(j.type)}</b>${j.part?' — '+esc(j.part):''}<br><small style="color:var(--mu)">${esc(j.sl.cust||'—')}${j.sl.phone?' — '+esc(j.sl.phone):''} — <bdi>${esc(j.sl.date||'')}</bdi></small><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px"><b>${m(j.sl.price)}</b><button class="btn s" onclick="go('ph');rjd='${j.id}';render()">تأكيد الاستلام</button></div></div>`)+(P.length>8?`<button class="btn s g" style="margin-top:8px" onclick="rjf='sold';rjday='all';go('ph')">عرض الكل (${f(P.length)})</button>`:''):'<div class="empty" style="padding:8px 0">لا توجد أجهزة بانتظار التسليم ✓</div>'}</div>`;
   }
@@ -1800,7 +1803,7 @@ function stmt(id){
 /* الخزينة */
 function vCash(){
   const E=ce?db.cash.find(c=>c.id===ce&&!c.v):null;if(ce&&!E)ce='';
-  const CL=db.cash.filter(c=>c.k!=='b'),iv=c=>c.v?db.inv.find(x=>x.id===c.v):null;
+  const CL=db.cash.filter(c=>c.k!=='b'&&!xHide(c)),iv=c=>c.v?db.inv.find(x=>x.id===c.v):null;
   const act=c=>c.v?'<span class="tag">من فاتورة</span>':c.sal?'<span class="tag">سداد راتب</span>':`${can('cash_edit')?`<button class="btn s g" onclick="editCash('${c.id}')">تعديل</button> `:''}${can('cash_del')?`<button class="btn s d" onclick="delCash('${c.id}')">${dl('c'+c.id)}</button>`:''}`;
   const t0=new Date();t0.setHours(0,0,0,0);
   const st=db.cash.filter(c=>c.k==='s'&&new Date(c.date)<t0&&(c.m||'cash')==='cash').reduce((a,c)=>a+(c.in?c.a:-c.a),0);
@@ -1808,7 +1811,7 @@ function vCash(){
   return `<div class="cards"><div class="card"><span>رصيد أول اليوم (مبيعات نقدي)</span><b>${m(st)}</b></div><div class="card"><span>رصيد الخزينة (مبيعات نقدي)</span><b>${m(cashBal())}</b></div><div class="card"><span>رصيد فودافون كاش (مبيعات)</span><b>${m(cashBal('vc'))}</b></div><div class="card"><span>رصيد إنستا باي (مبيعات)</span><b>${m(cashBal('ip'))}</b></div></div>
   <div class="panel"><h3>${E?'تعديل حركة':'حركة جديدة'}</h3><div class="grid"><select id="ck"><option value="r" ${E&&E.k==='r'?'selected':''}>قبض من عميل</option><option value="p" ${E&&E.k==='p'?'selected':''}>دفع لمورد</option><option value="x" ${E&&E.k==='x'?'selected':''}>مصروف</option></select>
   <select id="cp"><option value="">— العميل / المورد —</option>${opts(db.pt,p=>`<option value="${p.id}" ${E&&E.pt===p.id?'selected':''}>${esc(p.n)} (${p.t==='c'?'عميل':'مورد'})</option>`)}</select>
-  <select id="cm">${opts(Object.entries(PMN),x=>`<option value="${x[0]}" ${E&&(E.m||'cash')===x[0]?'selected':''}>${x[1]}</option>`)}</select><input id="ca" type="number" min="0" step="any" placeholder="المبلغ" value="${E?E.a:''}"><input id="cn" list="xc" placeholder="البند / ملاحظة (مثال: كهرباء)" value="${E?esc(E.note||''):''}"><datalist id="xc">${opts([...new Set(db.cash.filter(c=>c.k==='x').map(c=>c.note))],n=>`<option>${esc(n)}</option>`)}</datalist></div><button class="btn" onclick="addCash()">${E?'حفظ التعديل':'تسجيل'}</button>${E?`<button class="btn g" onclick="ce='';render()">إلغاء</button>`:''}</div>
+  <select id="cm">${opts(Object.entries(PMN),x=>`<option value="${x[0]}" ${E&&(E.m||'cash')===x[0]?'selected':''}>${x[1]}</option>`)}</select><input id="ca" type="number" min="0" step="any" placeholder="المبلغ" value="${E?E.a:''}"><input id="cn" list="xc" placeholder="البند / ملاحظة (مثال: كهرباء)" value="${E?esc(E.note||''):''}"><datalist id="xc">${opts([...new Set(db.cash.filter(c=>c.k==='x'&&!xHide(c)).map(c=>c.note))],n=>`<option>${esc(n)}</option>`)}</datalist></div><button class="btn" onclick="addCash()">${E?'حفظ التعديل':'تسجيل'}</button>${E?`<button class="btn g" onclick="ce='';render()">إلغاء</button>`:''}</div>
   <div class="panel"><h3>آخر الحركات</h3><input placeholder="ابحث في الحركات: اسم / بيان / مبلغ / طريقة دفع / تاريخ" value="${esc(cq)}" oninput="cq=this.value;$('#cll').innerHTML=cashList()" style="margin-bottom:10px">${cashFilt()}<div id="cll">${cashList()}</div></div>`;
 }
 const KNc={r:'قبض من عميل',p:'دفع لمورد',x:'مصروف',s:'بيع',b:'شراء'};
@@ -1820,7 +1823,7 @@ function cashFR(){render()}
 function cashList(){
   const iv=c=>c.v?db.inv.find(x=>x.id===c.v):null;
   const act=c=>c.v?'<span class="tag">من فاتورة</span>':c.sal?'<span class="tag">سداد راتب</span>':`${can('cash_edit')?`<button class="btn s g" onclick="editCash('${c.id}')">تعديل</button> `:''}${can('cash_del')?`<button class="btn s d" onclick="delCash('${c.id}')">${dl('c'+c.id)}</button>`:''}`;
-  const Q=sQ(cq);let CL=db.cash.filter(c=>c.k!=='b').slice().reverse();
+  const Q=sQ(cq);let CL=db.cash.filter(c=>c.k!=='b'&&!xHide(c)).slice().reverse();
   const cm0=ymd(new Date()).slice(0,7);
   CL=CL.filter(c=>(!cf||c.k===cf)&&(!cpm||(c.m||'cash')===cpm)&&(cmo==='all'||(cmo==='cur'?ymd(c.date).slice(0,7)===cm0:cmo==='not'?ymd(c.date).slice(0,7)!==cm0:!cmm||ymd(c.date).slice(0,7)===cmm)));
   if(Q.t.length)CL=sFind(CL,Q,c=>[[KNc[c.k]||'',2],[c.pt?pn(c.pt):(c.k==='s'&&iv(c)?pn(iv(c).pt,'s'):''),3],[c.note||'',3],[c.cat||'',3],[PMN[c.m||'cash'],1],[String(c.a),2],[dt(c.date),1],[c.k==='s'&&iv(c)?String(iv(c).no):'',2]]);
@@ -1908,7 +1911,7 @@ function rMove(){
   return `<p>الرصيد الحالي: ${f(stk(i))}${canC()?' — متوسط التكلفة: '+m(i.cost):''}</p>${R.length?`<table><tr><th>التاريخ</th><th>الحركة</th><th>الطرف</th><th>الكمية</th><th>السعر</th></tr>${opts(R,r=>`<tr><td>${dt(r[0].date)}</td><td>${r[0].type==='s'?'بيع':'شراء'} ${f(r[0].no)}</td><td>${esc(pn(r[0].pt,r[0].type))}</td><td>${r[0].type==='s'?'−':'+'}${f(r[1].q)}</td><td>${f(r[1].pr)}</td></tr>`)}</table>`:'<div class="empty">لا توجد حركات.</div>'}`;
 }
 function rExp(){
-  const M={};let T=0;db.cash.filter(c=>c.k==='x'&&inR(c.date)).forEach(c=>{const k=c.cat||c.note||'بدون بند';M[k]=(M[k]||0)+c.a;T+=c.a});
+  const M={};let T=0;db.cash.filter(c=>c.k==='x'&&!xHide(c)&&inR(c.date)).forEach(c=>{const k=c.cat||c.note||'بدون بند';M[k]=(M[k]||0)+c.a;T+=c.a});
   const E=Object.entries(M).sort((a,b)=>b[1]-a[1]);
   if(!E.length)return '<div class="empty">لا توجد مصروفات في هذه الفترة.</div>';
   return `<table><tr><th>البند</th><th>المبلغ</th><th>النسبة</th></tr>${opts(E,e=>`<tr><td>${esc(e[0])}</td><td>${f(e[1])}</td><td>${f(e[1]/T*100)}٪</td></tr>`)}<tr><th>الإجمالي</th><th>${f(T)}</th><th></th></tr></table>`;
@@ -2294,7 +2297,7 @@ const AIR={
   business_summary:a=>{
     if(!can('rpt'))return{error:'ليس لديك صلاحية التقارير.'};
     const td=ymd(new Date()),mo=td.slice(0,7),ok=d=>a.period==='month'?ymd(d).slice(0,7)===mo:ymd(d)===td,sum=l=>aiR2(l.reduce((x,v)=>x+(v.tot!=null?v.tot:v.a),0));
-    const sl=db.inv.filter(v=>v.type==='s'&&ok(v.date)),bu=db.inv.filter(v=>v.type==='b'&&ok(v.date)),ex=db.cash.filter(c=>c.k==='x'&&ok(c.date));
+    const sl=db.inv.filter(v=>v.type==='s'&&ok(v.date)),bu=db.inv.filter(v=>v.type==='b'&&ok(v.date)),ex=db.cash.filter(c=>c.k==='x'&&!xHide(c)&&ok(c.date));
     return{period:a.period,sales_total:sum(sl),sales_invoices:sl.length,purchases_total:sum(bu),expenses_total:sum(ex)};
   }
 };
@@ -3212,7 +3215,7 @@ function techAssign(pid,name,tm,ta){
   const d=ymd(new Date()),A=dbA('ta');
   [[tm,'main'],[ta,'asst']].forEach(([t,r])=>{if(t)A.push({id:uid(),tid:t.id,tn:t.n,pid,pn:name,date:d,role:r,days:1,wage:+t.wage||0,note:'',by:whoN()})});
 }
-const techOpts=sel=>opts(dbA('tech').filter(t=>!t.off),t=>`<option value="${t.id}" ${sel===t.id?'selected':''}>${esc(t.n)} — ${f(t.wage||0)} يومية</option>`);
+const techOpts=sel=>opts(dbA('tech').filter(t=>!t.off),t=>`<option value="${t.id}" ${sel===t.id?'selected':''}>${esc(t.n)}${usr()&&usr().a?' — '+f(t.wage||0)+' يومية':''}</option>`);
 const scrTo=id=>setTimeout(()=>{const e=$('#'+id);if(e)e.scrollIntoView({block:'center'})},0);
 /* --- إدارة الفنيين --- */
 function saveTech(){
