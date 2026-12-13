@@ -254,7 +254,9 @@ mark{background:transparent;color:var(--pr);font-weight:800}
 </style>
 </head>
 <body>
-<header><div class="top"><button id="bk" class="btn s" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>الرئيسية</button><div class="ttl"><h1 id="ti"></h1><small id="sub"></small></div><button id="gsb" class="bell" onclick="go('srch')" title="بحث شامل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button><button id="chb" class="bell" onclick="go('chat')" title="الشات الداخلي" aria-label="الشات الداخلي" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span id="chbd" class="bdg"></span></button><button id="bell" class="bell" onclick="showNotifs()" title="الإشعارات الواردة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span id="bdg" class="bdg"></span></button><span id="netb" class="nb"></span><span id="cld" class="nb" style="display:none"></span><select id="brsel" style="display:none" onchange="switchBranch(this.value)" title="الفرع الحالي"></select><span id="uname" title="عرض صلاحياتي" onclick="showPerms()"></span><button id="lo" class="btn s" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>خروج</button></div></header>
+<style>.zm{display:flex;gap:4px;direction:ltr}.zm .btn{min-width:34px;justify-content:center}header .top{flex-wrap:wrap}@media(max-width:600px){.zm{order:9;width:100%;justify-content:center}}
+@media screen{header,main,.ov .box>*{zoom:var(--z,1)}}</style>
+<header><div class="top"><button id="bk" class="btn s" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>الرئيسية</button><div class="ttl"><h1 id="ti"></h1><small id="sub"></small></div><div class="zm" role="group" aria-label="تكبير وتصغير الصفحة"><button class="btn s" onclick="zoomBy(-1)" title="تصغير" aria-label="تصغير">−</button><button id="zmv" class="btn s" onclick="zoomBy(0)" title="الحجم الطبيعي">100%</button><button class="btn s" onclick="zoomBy(1)" title="تكبير" aria-label="تكبير">+</button></div><button id="gsb" class="bell" onclick="go('srch')" title="بحث شامل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button><button id="chb" class="bell" onclick="go('chat')" title="الشات الداخلي" aria-label="الشات الداخلي" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span id="chbd" class="bdg"></span></button><button id="bell" class="bell" onclick="showNotifs()" title="الإشعارات الواردة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span id="bdg" class="bdg"></span></button><span id="netb" class="nb"></span><span id="cld" class="nb" style="display:none"></span><select id="brsel" style="display:none" onchange="switchBranch(this.value)" title="الفرع الحالي"></select><span id="uname" title="عرض صلاحياتي" onclick="showPerms()"></span><button id="lo" class="btn s" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>خروج</button></div></header>
 <div id="upd" class="upd" style="display:none">يوجد إصدار أحدث من البرنامج — <button class="btn s" onclick="location.reload()">تحديث الآن</button></div>
 <main id="main"></main>
 <div id="pv"></div>
@@ -265,6 +267,10 @@ mark{background:transparent;color:var(--pr);font-weight:800}
 <div id="toast"></div>
 <script>
 const K='shopdb2';
+/* تكبير وتصغير الصفحة — يُحفظ لكل جهاز */
+let ZM=100;try{ZM=Math.min(160,Math.max(70,+localStorage.getItem('shopzoom')||100))}catch(e){}
+function zoomBy(d){ZM=d===0?100:Math.min(160,Math.max(70,ZM+(d||0)*10));document.documentElement.style.setProperty('--z',ZM/100);document.getElementById('zmv').textContent=ZM+'%';try{localStorage.setItem('shopzoom',ZM)}catch(e){}}
+zoomBy();
 const D0=()=>({set:{name:'اسم المحل',cur:'ج',tax:0,pl:['تجزئة','جملة','جملة الجملة'],wh:['المخزن الرئيسي'],touch:0,us:[{id:'u0',n:'المدير',c:1,e:1,a:1}],u:0,br:{id:'',name:'الفرع الرئيسي',sync:0}},items:[],pt:[],inv:[],cash:[]});
 let db=D0();
 try{const s=localStorage.getItem(K);if(s)db=JSON.parse(s);else{const o=JSON.parse(localStorage.getItem('shopdb1')||'null');if(o){db.items=o.products.map(p=>({id:p.id,name:p.name,code:p.code,cat:p.cat,p:[p.sell,p.sell,p.sell],cost:p.cost,min:p.min,s:[p.qty]}));db.inv=o.sales.map(s=>({id:s.id,type:'s',no:s.no,date:s.date,pt:'',w:0,note:'',sub:s.total+s.disc,disc:s.disc,tot:s.total,paid:s.total,l:s.items.map(i=>({id:i.id,n:i.name,q:i.qty,pr:i.price,c:i.cost}))}))}}}catch(e){}
@@ -752,7 +758,7 @@ function vHome(){
   const low=db.items.filter(i=>stk(i)<=i.min);
   const TL=[['sell','بيع','#2563eb',0],['buy','شراء','#059669',0],['cr','آجل العملاء','#be185d',0],['ph','صيانة الهاتف','#0ea5e9',rjPend().length],['items','الأصناف','#d97706',0],['low','النواقص','#dc2626',low.length],['cnt','الجرد','#0d9488',0],['proj','المشروعات','#7c3aed',incP().length],['c','العملاء','#db2777',0],['s','الموردين','#0891b2',0],['cash','الخزينة','#ea580c',0],['exp','المصروفات','#e11d48',0],['inv','الفواتير','#475569',0],['rpt','التقارير','#4f46e5',0],['net','الفروع','#a16207',inc()],['chat','الشات','#16a34a',chUn()],['att','الحضور','#0d9488',0],['tech','الفنيون والرواتب','#7c3aed',0],['users','المستخدمون','#0891b2',0],['set','الإعدادات','#64748b',0]];
   const day=new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const cards=[[can('cash')&&!!(usr()&&usr().a),'cash','رصيد الخزينة (نقدي) — مبيعات شهر '+new Date().toLocaleDateString('ar-EG',{month:'long'}),m(cashBalM()),'#ea580c'],[can('rpt')||can('sell'),'sell','مبيعات اليوم',m(ts.reduce((a,v)=>a+v.tot,0)),'#2563eb'],[canC(),'profit','ربح اليوم',m(ts.reduce((a,v)=>a+prf(v),0)),'#059669'],[can('phones'),'ph','مبيعات الصيانة اليوم',m(rjSalesD(ymd(new Date()))),'#0ea5e9'],[can('phones'),'ph','أجهزة لم تُسلَّم للعميل',f(rjPend().length),'#dc2626']].filter(x=>x[0]);
+  const cards=[[can('cash')&&!!(usr()&&usr().a),'cash','رصيد الخزينة (نقدي) — مبيعات شهر '+new Date().toLocaleDateString('ar-EG',{month:'long'}),m(cashBalM()),'#ea580c'],[!!usr().a,'sell','مبيعات اليوم',m(ts.reduce((a,v)=>a+v.tot,0)),'#2563eb'],[canC(),'profit','ربح اليوم',m(ts.reduce((a,v)=>a+prf(v),0)),'#059669'],[!!usr().a,'ph','مبيعات الصيانة اليوم',m(rjSalesD(ymd(new Date()))),'#0ea5e9'],[can('phones'),'ph','أجهزة لم تُسلَّم للعميل',f(rjPend().length),'#dc2626']].filter(x=>x[0]);
   return `<div class="hello"><h2>مرحباً، ${esc(usr().n)} 👋</h2><p>${day} — ${esc(S().br.name)}</p></div>${notifBanner()}
   <div class="row" style="margin-bottom:14px"><div style="position:relative;flex:1;min-width:200px"><input id="hq" style="width:100%" placeholder="🔍 ابحث في كل البرنامج: أصناف، عملاء، موردين، فواتير، خزينة…" autocomplete="off" oninput="hqUp()" onfocus="hqUp()" onblur="setTimeout(()=>{const g=$('#hqs');if(g)g.style.display='none'},150)" onkeydown="hqKey(event)"><div id="hqs" class="sg"></div></div><button class="btn" onclick="hqGo($('#hq').value)">بحث</button></div>
   ${cards.length?`<div class="cards">${opts(cards,c=>`<div class="card ic"><div class="ci" style="--c:${c[4]}">${ico(c[1])}</div><div><span>${c[2]}</span><b>${c[3]}</b></div></div>`)}</div>`:''}
@@ -1760,16 +1766,32 @@ function jDel(id){
 }
 function ptList(t){
   const Q=sQ(ptq);let l=db.pt.filter(p=>p.t===t);
-  if(Q.t.length)l=sFind(l,Q,p=>[[p.n,3],[p.ph||'',3]]);
+  if(Q.t.length)l=sFind(l,Q,p=>[[p.n,3],[p.ph||'',3],[p.ph2||'',3],[p.ad||'',2],[p.nt||'',1]]);
   if(!l.length)return `<div class="empty">${Q.t.length?'لا توجد نتائج مطابقة.':'لا يوجد حسابات بعد.'}</div>`;
-  return `<div class="sc"><table><tr><th>الاسم</th><th>الهاتف</th><th>الرصيد</th><th></th></tr>${opts(l,p=>`<tr><td>${esc(p.n)}</td><td>${esc(p.ph)}</td><td>${m(bal(p))}</td><td style="white-space:nowrap">${t==='s'&&can('cash')?`<button class="btn s" onclick="sp='${p.id}';spe='';render();window.scrollTo(0,0)">سداد</button> `:''}<button class="btn s g" onclick="stm='${p.id}';render()">كشف حساب</button> ${can('pt_del')?`<button class="btn s d" onclick="delPt('${p.id}')">${dl(p.id)}</button>`:''}</td></tr>`)}<tr><th>الإجمالي</th><th></th><th>${m(l.reduce((a,p)=>a+bal(p),0))}</th><th></th></tr></table></div>`;
+  return `<div class="sc"><table><tr><th>الاسم</th><th>الهاتف</th><th>الرصيد</th><th></th></tr>${opts(l,p=>`<tr><td>${esc(p.n)}${p.ad||p.nt?`<br><small style="color:var(--mu)">${[p.ad,p.nt].filter(Boolean).map(esc).join(' — ')}</small>`:''}</td><td>${esc(p.ph)}${p.ph2?'<br>'+esc(p.ph2):''}</td><td>${m(bal(p))}</td><td style="white-space:nowrap">${t==='s'&&can('cash')?`<button class="btn s" onclick="sp='${p.id}';spe='';render();window.scrollTo(0,0)">سداد</button> `:''}<button class="btn s g" onclick="stm='${p.id}';render()">كشف حساب</button> ${t==='c'&&can('pt')?`<button class="btn s g" onclick="editPt('${p.id}')">تعديل</button> `:''}${can('pt_del')?`<button class="btn s d" onclick="delPt('${p.id}')">${dl(p.id)}</button>`:''}</td></tr>`)}<tr><th>الإجمالي</th><th></th><th>${m(l.reduce((a,p)=>a+bal(p),0))}</th><th></th></tr></table></div>`;
 }
 function vPt(t){
   const nm=t==='c'?'عميل':'مورد';
-  return `${t==='s'?spPanel():''}<div class="panel"><h3>إضافة ${nm}</h3><div class="grid"><input id="an" placeholder="الاسم"><input id="ap" placeholder="الهاتف"><input id="ao" type="number" placeholder="رصيد افتتاحي"></div><button class="btn" onclick="addPt('${t}')">حفظ</button></div>
+  return `${t==='s'?spPanel():''}<div class="panel"><h3>إضافة ${nm}</h3><div class="grid"><input id="an" placeholder="الاسم"><input id="ap" placeholder="الهاتف"><input id="ao" type="number" placeholder="رصيد افتتاحي">${t==='c'?'<input id="ap2" placeholder="هاتف آخر"><input id="aad" placeholder="العنوان"><input id="ant" placeholder="ملاحظات">':''}</div><button class="btn" onclick="addPt('${t}')">حفظ</button></div>
   <div class="panel"><h3>${t==='c'?'حسابات العملاء (المستحق لك)':'حسابات الموردين (المستحق لهم)'}</h3><input placeholder="ابحث بالاسم أو رقم الهاتف" value="${esc(ptq)}" oninput="ptq=this.value;$('#ptl').innerHTML=ptList('${t}')" style="margin-bottom:10px"><div id="ptl">${ptList(t)}</div></div>${stm?stmt(stm):''}`;
 }
-function addPt(t){const n=V('an').trim();if(!n)return toast('اكتب الاسم');db.pt.push({id:uid(),t,n,ph:V('ap'),o:+V('ao')||0});sv();toast('تم الحفظ');render()}
+const ptDup=(n,id)=>db.pt.some(p=>p.t==='c'&&p.id!==id&&String(p.n).trim()===n);
+function addPt(t){const n=V('an').trim();if(!n)return toast('اكتب الاسم');if(t==='c'&&ptDup(n))return toast('يوجد عميل مسجّل بنفس الاسم');const p={id:uid(),t,n,ph:V('ap').trim(),o:+V('ao')||0};if(t==='c')Object.assign(p,{ph2:V('ap2').trim(),ad:V('aad').trim(),nt:V('ant').trim()});db.pt.push(p);sv();toast('تم الحفظ');render()}
+function editPt(id){
+  if(!can('pt'))return toast(NOP);
+  const p=db.pt.find(x=>x.id===id&&x.t==='c');if(!p)return;
+  const fl=(l,i,v,x)=>`<label style="display:block;margin-bottom:8px">${l}<input id="${i}" style="width:100%" value="${esc(v==null?'':v)}" ${x||''}></label>`;
+  modal(`<h3>تعديل بيانات العميل</h3>${fl('الاسم','en',p.n)}${fl('الهاتف','ep',p.ph)}${fl('هاتف آخر','ep2',p.ph2)}${fl('العنوان','ead',p.ad)}${fl('ملاحظات','ent',p.nt)}${fl('رصيد افتتاحي','eo',+p.o||0,'type="number" step="any"'+(can('pt_del')?'':' disabled'))}<button class="btn" onclick="savePt('${p.id}')">حفظ التعديل</button>`);
+}
+function savePt(id){
+  if(!can('pt'))return toast(NOP);
+  const p=db.pt.find(x=>x.id===id&&x.t==='c');if(!p){closeM();return toast('العميل غير موجود')}
+  const n=V('en').trim();if(!n)return toast('اكتب الاسم');
+  if(n!==String(p.n).trim()&&ptDup(n,id))return toast('يوجد عميل مسجّل بنفس الاسم');
+  Object.assign(p,{n,ph:V('ep').trim(),ph2:V('ep2').trim(),ad:V('ead').trim(),nt:V('ent').trim()});
+  if(can('pt_del'))p.o=+V('eo')||0;
+  closeM();sv();toast('تم حفظ التعديل');render();
+}
 function delPt(id){if(!(can('pt_del')))return toast(NOP);if(!conf(id))return;db.pt=db.pt.filter(p=>p.id!==id);sv();render()}
 function spPanel(){
   const P=sp?db.pt.find(x=>x.id===sp&&x.t==='s'):null;if(!P)return '';
@@ -2022,6 +2044,8 @@ async function hp(s,salt){
 }
 function vLogin(){
   const sm=srvMode(),setup=!sm&&!S().us.some(u=>u.pw);
+  /* جهاز جديد: لا يُسمح بإنشاء مدير من الرابط، الدخول بحساب الشركة فقط */
+  if(setup&&!canSetup())return `<div class="panel login"><div class="logo">${ico('net')}</div><h2>${esc(S().name)}</h2><h3>الدخول بحساب الشركة</h3><p>اكتب رابط الخادم، وبعدها اسم المستخدم والرقم السري.</p><div class="grid" style="grid-template-columns:1fr"><input id="js_u" dir="ltr" placeholder="https://اسمك.workers.dev" onkeydown="if(event.key==='Enter')joinSrv()"></div><button class="btn" style="width:100%" onclick="joinSrv()">متابعة</button></div>`;
   return `<div class="panel login"><div class="logo">${ico('net')}</div><h2>${esc(S().name)}</h2>
   <h3>${setup?'أول مرة: أنشئ الرقم السري للمدير':(sm?'تسجيل الدخول — حساب الشركة':'تسجيل الدخول')}</h3>
   <div class="grid" style="grid-template-columns:1fr"><input id="ln" placeholder="اسم المستخدم" autocomplete="username" value="${setup?esc(S().us[0].n):''}" onkeydown="if(event.key==='Enter')$('#lp').focus()">
@@ -2030,6 +2054,8 @@ function vLogin(){
   <button class="btn" style="width:100%" onclick="doLogin()">${setup?'حفظ ودخول':'دخول'}</button><p id="le" style="color:var(--dg);min-height:1.4em"></p>
   ${sm?`<p style="text-align:center;font-size:12.5px"><small dir="ltr">${esc(SRV.url.replace(/^https?:\/\//,''))}</small> — <a href="#" onclick="changeSrv();return false" style="color:var(--pr);font-weight:700">تغيير الخادم</a></p>`:`<p style="text-align:center;margin-top:6px"><a href="#" onclick="document.getElementById('jsx').style.display='block';return false" style="color:var(--pr);font-weight:700">الدخول بحساب الشركة (فروع ومستخدمون من أي جهاز)</a></p><div id="jsx" style="display:none"><div class="grid" style="grid-template-columns:1fr"><input id="js_u" dir="ltr" placeholder="https://اسمك.workers.dev"></div><button class="btn g" style="width:100%" onclick="joinSrv()">الانتقال لدخول الشركة</button></div>`}</div>`;
 }
+/* إنشاء مدير محلي متاح فقط بعد فك الارتباط من داخل البرنامج */
+const canSetup=()=>{try{return localStorage.getItem('shopsetup')==='1'}catch(e){return false}};
 async function doLogin(){
   if(srvMode())return srvLogin(V('ln').trim(),V('lp'),$('#le'));
   const setup=!S().us.some(u=>u.pw),n=V('ln').trim(),p=V('lp'),e=$('#le');
@@ -2038,6 +2064,8 @@ async function doLogin(){
     if(!n){e.textContent='اكتب اسم المستخدم';return}
     if(p.length<4){e.textContent='الرقم السري 4 خانات على الأقل';return}
     if(p!==V('lp2')){e.textContent='الرقمان غير متطابقين';return}
+    if(!canSetup())return;
+    try{localStorage.removeItem('shopsetup')}catch(x){}
     const u=S().us[0];u.n=n;u.salt=uid()+uid();u.pw=await hp(p,u.salt);SES=u.id;
   }else{
     const u=S().us.find(x=>x.pw&&x.n.trim().toLowerCase()===n.toLowerCase());
@@ -2875,7 +2903,7 @@ async function srvUnlink(){
   SRV={url:'',tok:'',mode:0,user:null,off:null,brs:[],cur:''};saveSRV();
   toLocalUsers();S().br.cloud=0;CB={init:0,since:0,rec:{},st:{}};saveCB();SES=null;
   try{sessionStorage.removeItem('shopsess')}catch(e){}
-  resetNet();saveLocal();toast('تم فك ارتباط الجهاز. بيانات الفرع ما زالت على الجهاز');render();
+  resetNet();try{localStorage.setItem('shopsetup','1')}catch(e){}saveLocal();toast('تم فك ارتباط الجهاز. بيانات الفرع ما زالت على الجهاز');render();
 }
 async function srvSetup(){
   if(!usr().a)return toast(NOP);
