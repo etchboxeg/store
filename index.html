@@ -251,6 +251,84 @@ mark{background:transparent;color:var(--pr);font-weight:800}
 .chbar .btn svg{width:20px;height:20px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chn{color:hsl(var(--h) 75% 70%)}}
 :root[data-theme="dark"] .chn{color:hsl(var(--h) 75% 70%)}
+/* عرض مضغوط لكل البرنامج */
+body{font-size:13.5px;line-height:1.45}
+.top{padding:6px 14px}
+header .btn svg{width:14px;height:14px}
+.bell{width:32px;height:32px}
+.bell svg{width:17px;height:17px}
+.av{width:24px;height:24px;font-size:12px}
+main{padding:10px 12px 24px}
+.cards{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:8px}
+.card{padding:7px 10px;border-radius:12px}
+.card b{font-size:17px}
+.card span{font-size:11.5px}
+@media (min-width:700px){.ph>.cards>.card:last-child{grid-column:span 2}}
+.panel{padding:10px 12px;margin-bottom:8px;border-radius:12px}
+h3{font-size:14px;margin-bottom:8px}
+.sec{margin:6px 2px 4px;font-size:12px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin-bottom:6px;align-items:end}
+input,select{min-height:34px;padding-top:4px;padding-bottom:4px;font-size:13.5px;border-radius:8px}
+.btn{min-height:32px;padding:4px 10px;font-size:12.5px}
+th,td{padding:5px 8px;font-size:12.5px}
+@media (pointer:coarse){input,select{font-size:16px;min-height:38px}.btn{min-height:36px}}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin-bottom:8px}
+.tile{padding:10px 8px;gap:5px;font-size:12.5px;border-radius:12px}
+.tile i{width:38px;height:38px;border-radius:11px}
+.tile i svg{width:20px;height:20px}
+.tile em{top:6px;inset-inline-end:6px;min-width:19px;height:19px;font-size:11px}
+.ci{width:34px;height:34px;border-radius:10px}
+.ci svg{width:18px;height:18px}
+.hello{margin:0 2px 8px}
+.hello h2{font-size:17px}
+.hello p{font-size:12px}
+/* فاتورة البيع والشراء: جزء علوي مضغوط */
+.otb{gap:6px;padding:4px 2px 6px;margin:-4px 0 4px}
+.otm{flex-direction:row;align-items:center;gap:8px;padding:2px 10px;min-width:0;max-width:240px}
+.otm b{font-size:12.5px}
+.otn{min-height:30px;padding:0 10px;border-radius:10px;font-size:12.5px}
+.dkp{padding:8px 10px}
+.dkp .nvb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px}
+.dkp .nvr{display:flex;gap:4px;margin:0;align-items:center}
+.dkp .nvr input{width:96px;min-height:30px;font-size:13px}
+.dkp .nvr .btn,.dkp .nvr2 .btn,.dkp .crr .btn{min-height:30px;padding:2px 8px;font-size:12px}
+.dkp .nvr2{margin:0;gap:4px}
+.dkp .nvt{margin:0;padding:2px 10px;font-size:11.5px}
+.dkp .crr{margin-bottom:4px}
+.dkp .dsec{margin:6px 2px 4px;font-size:12px}
+.dkp .nvb+.dsec{margin-top:4px}
+.dkp .g2{gap:6px;margin-bottom:6px}
+.dkp .fl{gap:1px}
+.dkp .fl>span,.dkp .g2 .fl>span{font-size:11.5px}
+.dkp .addb{padding:6px 8px;margin-bottom:6px;border-radius:10px}
+.dkp .addb .btn.big{min-height:34px;font-size:13.5px}
+@media (min-width:700px){
+  .dkp .addb{display:grid;grid-template-columns:minmax(220px,1fr) minmax(200px,300px) auto;gap:6px;align-items:end}
+  .dkp .addb>.fl{margin:0!important}
+  .dkp .addb>.g2{margin:0;grid-template-columns:1fr 1fr}
+  .dkp .addb>.btn.big{width:auto;padding-inline:18px}
+  .dkp .addb>#nw{grid-column:1/-1;order:4}
+  .dkp .addb>#nw:empty{display:none}
+}
+/* بيانات الصنف: خانات مرصوصة جنب بعض */
+.itf .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.itf .fl>span small{display:none}
+.itf .fl{gap:1px}
+.itf .fl>span{font-size:11.5px}
+@media (max-width:560px){.itf .grid{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.itf .grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* سطر الصنف في الفاتورة */
+.cl{padding:4px 8px;margin-bottom:4px;gap:4px 8px;border-radius:9px}
+.cl .cn{font-size:12.5px;line-height:1.35}
+.cl .cx{min-height:28px;min-width:28px;font-size:12px}
+.cl .cf{gap:4px}
+.cl .cf label,.cl .cv{gap:1px;font-size:10.5px}
+.cl .cf input,.cl .cf select{min-height:30px;padding-top:1px;padding-bottom:1px;font-size:13px}
+.cl .cf b{min-height:30px!important;font-size:13px}
+@media (min-width:700px){.cl .cf label,.cl .cv{flex-direction:row;align-items:center;gap:4px}.cl .cf input,.cl .cf select,.cl .cf b{flex:1;min-width:0;width:100%}}
+@media (pointer:coarse){.cl .cf input,.cl .cf select{min-height:36px;font-size:16px}}
+/* تكبير بسيط لكل البرنامج (المدير يغيّره من الإعدادات) */
+@media screen{body{zoom:var(--uz,1.1)}}
 </style>
 </head>
 <body>
@@ -339,7 +417,7 @@ function initDb(){
   try{localStorage.setItem(K,JSON.stringify(db))}catch(e){}
 }
 initDb();
-let ED=null,tab='home',cart={s:[],b:[],x:[],p:[]},ws=0,pli=0,q='',ifc='',ifs='',ifw='',ipa='',ipb='',iso='',pk=null,stm=null,sp='',spe='',ptq='',cq='',gq='',cf='',cpm='',cmo='cur',cmm='',xpe='',xf='today',pym='',pcap=0,lgOn='',aed='',tce='',tae='',tym='',payf=null,pt0='c',iq='',it='',rp='sales',rsq='',rsp=0,rsz=false,gb='i',d1='',d2='',mi='',ce='',cl=40,xe='',hz=false,cnq='',cnz=false,cfl='',cfz=false,rjf='all',rjday='today',rjq='',rje='',rjd='',rjs='',rjr='',ivm='cur',imv='',imf='',imd1='',imd2='',rjMk='';
+let ED=null,tab='home',cart={s:[],b:[],x:[],p:[]},ws=0,pli=0,q='',ifc='',ifs='',ifw='',ipa='',ipb='',iso='',pk=null,stm=null,sp='',spe='',ptq='',cq='',gq='',cf='',cpm='',cmo='cur',cmm='',xpe='',xf='today',pym='',pcap=0,lgOn='',aed='',tce='',tae='',tym='',payf=null,pt0='c',iq='',it='',rp='sales',rsq='',rsp=0,rsz=false,gb='i',d1='',d2='',mi='',ce='',cl=40,xe='',hz=false,cnq='',cnz=false,cfl='',cfz=false,rjf='all',rjday='today',rjf1='',rjf2='',rjq='',rje='',rjd='',rjs='',rjr='',ivm='cur',imv='',imf='',imd1='',imd2='',rjMk='';
 const conf=k=>{if(pk===k){pk=null;return true}pk=k;render();return false};
 const dl=k=>pk===k?'تأكيد؟':'حذف';
 function toast(x){const t=$('#toast');t.textContent=x;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
@@ -1545,20 +1623,13 @@ function prt(id){
 /* الأصناف */
 function vItems(){
   const W=S().wh;
-  return `<div class="panel"><h3>بيانات الصنف</h3><input type="hidden" id="iid">
-  <div class="sec" style="margin-top:2px">البيانات الأساسية</div>
+  return `<div class="panel itf"><h3>بيانات الصنف</h3><input type="hidden" id="iid">
   <div class="grid">
   <label class="fl"><span>اسم الصنف<small>الاسم الذي يظهر في الفواتير والبحث</small></span><input id="nm" placeholder="اسم الصنف"></label>
   <label class="fl"><span>الفئة<small>تصنيف الصنف لتجميعه وتصفيته</small></span><select id="ic">${opts(allCats(),c=>`<option>${esc(c)}</option>`)}</select></label>
   <label class="fl"><span>الكود / الباركود<small>للبحث السريع وقراءة الباركود في الفواتير</small></span><input id="ik" placeholder="الكود / الباركود"></label>
-  </div>
-  <div class="sec">الأسعار</div>
-  <div class="grid">
   ${opts(S().pl,(n,i)=>`<label class="fl"><span>سعر البيع — ${esc(n)}<small>سعر بيع الوحدة لعميل ${esc(n)}</small></span><input id="ip${i}" type="number" min="0" placeholder="سعر ${esc(n)}"></label>`)}
   <label class="fl"><span>سعر الشراء (التكلفة)<small>تكلفة الوحدة، وتُستخدم في حساب الربح</small></span><input id="ib" type="number" min="0" placeholder="التكلفة" ${canC()?'':'disabled'}></label>
-  </div>
-  <div class="sec">المخزون</div>
-  <div class="grid">
   <label class="fl"><span>حد التنبيه<small>لو الرصيد وصل لهذا الرقم أو أقل يظهر الصنف في النواقص</small></span><input id="im" type="number" min="0" placeholder="حد التنبيه"></label>
   ${opts(W,(n,i)=>`<label class="fl"><span>رصيد ${esc(n)}<small>الكمية الموجودة فعلياً في ${esc(n)} (الجرد)</small></span><input id="iq${i}" type="number" placeholder="رصيد ${esc(n)} (الجرد)"></label>`)}</div>
   <div class="row"><button class="btn" onclick="saveI()">حفظ الصنف</button><button class="btn g" onclick="render()">صنف جديد / مسح الحقول</button></div></div>
@@ -1629,9 +1700,12 @@ function rjPendH(){
 const rjSales=()=>RJL().reduce((a,j)=>a+(j.sl?(+j.sl.price||0):0),0);
   const rjEff=j=>j.sl?(j.cr?(+j.sl.price||0):(+j.sl.price||0)-rjCost(j)):0;
   const rjSalesD=d=>RJL().reduce((a,j)=>a+(j.sl&&(!d||j.sl.date===d)?rjEff(j):0),0);
-  const rjD=()=>rjday==='all'?'':rjday==='today'?ymd(new Date()):rjday;
-  const rjDay=(j,d)=>[j.pd,j.sl&&j.sl.date,j.rc&&j.rc.date,j.rt&&j.rt.date].some(x=>x===d);
-  const rjScope=L=>rjday==='all'?L:L.filter(j=>rjDay(j,rjD()));
+  const rjRange=()=>{if(rjday==='today'){const t=ymd(new Date());return [t,t]}return rjf1&&rjf2&&rjf1>rjf2?[rjf2,rjf1]:[rjf1,rjf2]};
+  const rjIn=d=>{if(rjday==='all')return true;const [a,b]=rjRange();return !!d&&(!a||d>=a)&&(!b||d<=b)};
+  const rjDay=j=>[j.pd,j.sl&&j.sl.date,j.rc&&j.rc.date,j.rt&&j.rt.date].some(rjIn);
+  const rjScope=L=>rjday==='all'?L:L.filter(rjDay);
+  const rjLbl=()=>{const [a,b]=rjRange();return a&&b?(a===b?'يوم '+a:'من '+a+' إلى '+b):a?'من '+a:'حتى '+b};
+  function rjSetR(k,v){if(rjday==='today'){rjf1=rjf2=ymd(new Date())}else if(rjday==='all'){rjf1=rjf2=''}if(k===1)rjf1=v;else rjf2=v;rjday=rjf1||rjf2?'range':'all';render()}
 const RJP=['شاشة','بطارية','فلاتة شحن','موصلة','فلاتة صوت وباور','فرام','هوسنج','ظهر','سماعة','بيت خط','بصمة'];
 const pmo=sel=>opts(Object.entries(PMN),x=>`<option value="${x[0]}" ${(sel||'cash')===x[0]?'selected':''}>${x[1]}</option>`);
 function jPart(){const e=$('#j_p');if(e)e.style.display=V('j_ps')==='__o'?'':'none'}
@@ -1639,15 +1713,15 @@ const RJS={stock:'في المخزن',sold:'مباع — بانتظار تأكي�
 function vPh(){return vRj()}
 function vRj(){
   const L=RJL(),E=rje?L.find(j=>j.id===rje):null;if(rje&&!E)rje='';
-  const D=rjD(),L2=rjScope(L),g=st=>L2.filter(j=>j.st===st),S1=g('stock'),S2=g('sold'),S3=g('done'),S4=g('ret');
+  const L2=rjScope(L),g=st=>L2.filter(j=>j.st===st),S1=g('stock'),S2=g('sold'),S3=g('done'),S4=g('ret');
   const td=ymd(new Date()),a=E||{};
   const sup=[...new Set([...db.pt.filter(x=>x.t==='s').map(x=>x.n),...L.map(j=>j.sn).filter(Boolean)])];
   const lab=(t,h)=>`<label style="display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mu)">${t}${h}</label>`;
   const A=id=>L.find(j=>j.id===id&&j.st==='stock'),B=id=>L.find(j=>j.id===id&&j.st==='sold');
   const P1=rjs?A(rjs):null,P2=rjr?A(rjr):null,P3=rjd?B(rjd):null;
   if(rjs&&!P1)rjs='';if(rjr&&!P2)rjr='';if(rjd&&!P3)rjd='';
-  const SD=L.filter(j=>j.sl&&(!D||j.sl.date===D)),prof=SD.reduce((x,j)=>x+(+j.sl.price||0)-rjCost(j),0);
-  return `<div class="cards"><div class="card"><span>في المخزن</span><b>${f(S1.length)}</b><span>تكلفتها ${m(S1.reduce((x,j)=>x+rjCost(j),0))}</span></div><div class="card"><span>مباع بانتظار الاستلام</span><b>${f(S2.length)}</b></div><div class="card"><span>تم استلام العميل</span><b>${f(S3.length)}</b><span>مبيعات ${m(S3.reduce((x,j)=>x+(+j.sl.price||0),0))}</span></div><div class="card"><span>مرتجع للمورد</span><b>${f(S4.length)}</b></div><div class="card"><span>صافي الربح</span><b>${m(prof)}</b></div><div class="card"><span>${rjday==='all'?'إجمالي مبيعات الصيانة':rjday==='today'?'مبيعات الصيانة اليوم':'مبيعات الصيانة يوم '+D}</span><b>${m(SD.reduce((x,j)=>x+rjEff(j),0))}</b><span>${Object.entries(PMN).map(([k,n])=>n+' '+m(SD.filter(j=>(j.sl.pm||'cash')===k).reduce((x,j)=>x+rjEff(j),0))).join(' · ')}</span><span>شراء آجل (كامل المبلغ): ${m(SD.filter(j=>j.cr).reduce((x,j)=>x+rjEff(j),0))} · شراء نقدي (الربح فقط): ${m(SD.filter(j=>!j.cr).reduce((x,j)=>x+rjEff(j),0))}</span></div></div>
+  const SD=L.filter(j=>j.sl&&rjIn(j.sl.date)),prof=SD.reduce((x,j)=>x+(+j.sl.price||0)-rjCost(j),0);
+  return `<div class="ph"><div class="cards"><div class="card"><span>في المخزن</span><b>${f(S1.length)}</b><span>تكلفتها ${m(S1.reduce((x,j)=>x+rjCost(j),0))}</span></div><div class="card"><span>مباع بانتظار الاستلام</span><b>${f(S2.length)}</b></div><div class="card"><span>تم استلام العميل</span><b>${f(S3.length)}</b><span>مبيعات ${m(S3.reduce((x,j)=>x+(+j.sl.price||0),0))}</span></div><div class="card"><span>مرتجع للمورد</span><b>${f(S4.length)}</b></div><div class="card"><span>صافي الربح</span><b>${m(prof)}</b></div><div class="card"><span>${rjday==='all'?'إجمالي مبيعات الصيانة':rjday==='today'?'مبيعات الصيانة اليوم':'مبيعات الصيانة '+rjLbl()}</span><b>${m(SD.reduce((x,j)=>x+rjEff(j),0))}</b><span>${Object.entries(PMN).map(([k,n])=>n+' '+m(SD.filter(j=>(j.sl.pm||'cash')===k).reduce((x,j)=>x+rjEff(j),0))).join(' · ')}</span><span>شراء آجل (كامل المبلغ): ${m(SD.filter(j=>j.cr).reduce((x,j)=>x+rjEff(j),0))} · شراء نقدي (الربح فقط): ${m(SD.filter(j=>!j.cr).reduce((x,j)=>x+rjEff(j),0))}</span></div></div>
   ${P2?`<div class="panel"><h3>استرجاع للمورد: ${esc(P2.part||P2.type)}</h3><small>المورد: ${esc(P2.sn||'—')} — إجمالي التكلفة: ${m(rjCost(P2))}</small>
   <div class="grid" style="margin-top:8px">${lab('تاريخ الاسترجاع',`<input id="rt_d" type="date" value="${td}">`)}<input id="rt_a" type="number" min="0" step="any" placeholder="المبلغ المسترد من المورد" value="${P2.pc||''}"><input id="rt_r" placeholder="سبب الاسترجاع"></div>
   <div class="row" style="margin-top:8px"><button class="btn" onclick="jRetOk('${P2.id}')">تأكيد الاسترجاع</button><button class="btn g" onclick="rjr='';render()">إلغاء</button></div></div>`:''}
@@ -1658,16 +1732,40 @@ function vRj(){
   <div class="sec">التكلفة</div>
   <div class="grid"><input id="j_c" type="number" min="0" step="any" placeholder="تكلفة الشراء" value="${a.pc!=null?a.pc:''}"><input id="j_sc" type="number" min="0" step="any" placeholder="تكلفة الشحن" value="${a.sc||''}"><input id="j_ex" type="number" min="0" step="any" placeholder="سعر البيع" value="${a.ex||''}"><select id="j_cr" title="حالة السداد"><option value="0" ${a.cr?'':'selected'}>تم السداد بالكامل</option><option value="1" ${a.cr?'selected':''}>أجل</option></select><select id="j_m" title="طريقة السداد">${pmo(a.pm)}</select>${lab('تاريخ الشراء / الاستلام من المورد',`<input id="j_pd" type="date" value="${esc(a.pd||td)}">`)}</div>
   <div class="row" style="margin-top:8px"><button class="btn" onclick="jSave()">${E?'حفظ التعديل':'حفظ (شراء)'}</button>${E?`<button class="btn g" onclick="rje='';render()">إلغاء</button>`:''}</div></div>
-  <div class="row" style="margin-bottom:8px"><b>العرض:</b><button class="btn s ${rjday==='today'?'':'g'}" onclick="rjday='today';render()">اليوم</button><button class="btn s ${rjday==='all'?'':'g'}" onclick="rjday='all';render()">كل الأيام</button><input type="date" style="width:auto" title="اختر يوماً محدداً" value="${rjday!=='all'&&rjday!=='today'?esc(rjday):''}" onchange="rjday=this.value||'today';render()"><small style="color:var(--mu)">${rjday==='all'?'كل السجلات':'سجلات يوم '+D+' (شراء / بيع / استلام / استرجاع في هذا اليوم) — البحث يشمل كل الأيام'}</small></div>
+  <div class="row" style="margin-bottom:8px"><b>العرض:</b><button class="btn s ${rjday==='today'?'':'g'}" onclick="rjday='today';render()">اليوم</button><button class="btn s ${rjday==='all'?'':'g'}" onclick="rjday='all';render()">كل الأيام</button><label style="display:inline-flex;align-items:center;gap:5px">من<input type="date" style="width:auto" value="${rjday==='all'?'':esc(rjRange()[0])}" onchange="rjSetR(1,this.value)"></label><label style="display:inline-flex;align-items:center;gap:5px">إلى<input type="date" style="width:auto" value="${rjday==='all'?'':esc(rjRange()[1])}" onchange="rjSetR(2,this.value)"></label><small style="color:var(--mu)">${rjday==='all'?'كل السجلات':'سجلات '+rjLbl()+' (شراء / بيع / استلام / استرجاع)'+(rjday==='today'?' — البحث يشمل كل الأيام':' — البحث داخل الفترة فقط')}</small></div>
   <div class="row" style="margin-bottom:8px">${[['all','الكل',L2.length],['stock','في المخزن',S1.length],['sold','بانتظار الاستلام',S2.length],['done','تم الاستلام',S3.length],['ret','مرتجع',S4.length]].map(x=>`<button class="btn s ${rjf===x[0]?'':'g'}" onclick="rjf='${x[0]}';render()">${x[1]} (${f(x[2])})</button>`).join('')}</div>
   <input style="margin-bottom:10px" placeholder="ابحث بنوع الهاتف أو القطعة أو المورد أو العميل" value="${esc(rjq)}" oninput="rjq=this.value;$('#rjl').innerHTML=rjList()">
-  <div class="panel" id="rjl">${rjList()}</div>`;
+  <div class="panel" id="rjl">${rjList()}</div><div id="rjrep">${rjRep()}</div></div>`;
+}
+/* تقرير الموردين في الصيانة: للمدير فقط */
+let rjSup='';
+function rjRep(){
+  if(!usr().a)return '';
+  const L=RJL(),name=j=>String(j.sn||'').trim()||'بدون مورد';
+  const sup=[...new Set(L.map(name))].sort((a,b)=>a.localeCompare(b,'ar'));
+  if(rjSup&&!sup.includes(rjSup))rjSup='';
+  const sum=(A,fn)=>A.reduce((x,j)=>x+fn(j),0);
+  const calc=A=>{const B=A.filter(j=>rjIn(j.pd)),S=A.filter(j=>j.sl&&rjIn(j.sl.date)),R=A.filter(j=>j.rt&&rjIn(j.rt.date)),sv=sum(S,j=>+j.sl.price||0),sc=sum(S,rjCost);
+    return {B,S,R,bn:B.length,bv:sum(B,rjCost),sn:S.length,sv,sc,pr:sv-sc,rv:sum(R,j=>+j.rt.amt||0)}};
+  const names=rjSup?[rjSup]:sup,rows=names.map(n=>[n,calc(L.filter(j=>name(j)===n))]).filter(x=>rjSup||x[1].bn||x[1].sn||x[1].R.length);
+  const T=calc(rjSup?L.filter(j=>name(j)===rjSup):L);
+  const card=(t,v,n)=>`<div class="card"><span>${t}</span><b>${v}</b>${n?`<span>${n}</span>`:''}</div>`;
+  const tbl=(h,r)=>r.length?`<div class="sc"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.join('')}</table></div>`:'<div class="empty">لا توجد حركات في هذه الفترة.</div>';
+  const item=j=>`${esc(j.type)}<br><small>${esc(j.part||'—')}</small>`;
+  const body=rjSup
+    ?`<div class="sec">المشتريات من المورد</div>${tbl(['الهاتف / القطعة','تاريخ الشراء','التكلفة','الحالة'],T.B.map(j=>`<tr><td>${item(j)}</td><td><bdi>${esc(j.pd||'')}</bdi></td><td>${m(rjCost(j))}</td><td>${RJS[j.st]}</td></tr>`))}
+      <div class="sec">المبيعات من قطع المورد</div>${tbl(['الهاتف / القطعة','تاريخ البيع','التكلفة','سعر البيع','الربح'],T.S.map(j=>`<tr><td>${item(j)}</td><td><bdi>${esc(j.sl.date||'')}</bdi></td><td>${m(rjCost(j))}</td><td>${m(j.sl.price)}</td><td>${m((+j.sl.price||0)-rjCost(j))}</td></tr>`))}`
+    :tbl(['المورد','عدد المشتريات','قيمة المشتريات','عدد المبيعات','تكلفة المبيعات','قيمة المبيعات','الربح'],rows.map(([n,c])=>`<tr><td>${esc(n)}</td><td>${f(c.bn)}</td><td>${m(c.bv)}</td><td>${f(c.sn)}</td><td>${m(c.sc)}</td><td>${m(c.sv)}</td><td>${m(c.pr)}</td></tr>`));
+  return `<div class="panel"><h3>الموردين: المشتريات والمبيعات (للمدير)</h3>
+    <div class="row" style="margin-bottom:8px"><select style="width:auto;min-width:200px" onchange="rjSup=this.value;$('#rjrep').innerHTML=rjRep()"><option value="">كل الموردين</option>${sup.map(n=>`<option value="${esc(n)}" ${n===rjSup?'selected':''}>${esc(n)}</option>`).join('')}</select><small style="color:var(--mu)">${rjday==='all'?'كل الأيام':rjLbl()}</small></div>
+    <div class="cards">${card('المشتريات',m(T.bv),f(T.bn)+' قطعة')}${card('المبيعات',m(T.sv),f(T.sn)+' قطعة')}${card('تكلفة المبيعات',m(T.sc))}${card('ربح المبيعات',m(T.pr))}${card('مرتجع للمورد',m(T.rv),f(T.R.length)+' قطعة')}</div>
+    ${body}</div>`;
 }
 function rjList(){
   const Q=sQ(rjq);
-  let l=RJL().filter(j=>(rjf==='all'||j.st===rjf)&&(Q.t.length||rjday==='all'||rjDay(j,rjD()))).slice().sort((a,b)=>(b.at||0)-(a.at||0));
+  let l=RJL().filter(j=>(rjf==='all'||j.st===rjf)&&(rjday==='all'||(rjday==='today'&&Q.t.length)||rjDay(j))).slice().sort((a,b)=>(b.at||0)-(a.at||0));
   if(Q.t.length)l=avFirst(sFind(l,Q,j=>[[j.type,3],[j.part,2],[j.sn,2],[j.sl&&j.sl.cust,2],[j.sl&&j.sl.phone,2],[j.note,1]]),j=>j.st==='stock'?1:0);
-  if(!l.length)return `<div class="empty">${Q.t.length||rjday==='all'?'لا توجد سجلات.':'لا توجد صيانة مسجّلة في هذا اليوم. اضغط «كل الأيام» لعرض باقي السجلات والمخزن.'}</div>`;
+  if(!l.length)return `<div class="empty">${rjday==='all'||(rjday==='today'&&Q.t.length)?'لا توجد سجلات.':'لا توجد سجلات في هذه الفترة. اضغط «كل الأيام» لعرض باقي السجلات والمخزن.'}</div>`;
   return `<div class="sc"><table><tr><th>نوع الهاتف / القطعة</th><th>المورد</th><th>تاريخ الشراء</th><th>التكلفة</th><th>الحالة</th><th>البيع / الاسترجاع</th><th></th></tr>${opts(l,j=>{
     const c=rjCost(j);
     const det=j.sl?`سعر البيع ${m(j.sl.price)} (${PMN[j.sl.pm||'cash']})<br><small>العميل: ${esc(j.sl.cust||'—')}${j.sl.phone?' — '+esc(j.sl.phone):''}<br><bdi>${esc(j.sl.date||'')}</bdi>${j.rc?' — استلم في <bdi>'+esc(j.rc.date||'')+'</bdi>':''}</small><br><b>الربح ${m((+j.sl.price||0)-c)}</b>`
@@ -1943,10 +2041,25 @@ function rDebt(){
   return `<table><tr><th>الاسم</th><th>النوع</th><th>الرصيد</th></tr>${opts(db.pt,p=>`<tr><td>${esc(p.n)}</td><td>${p.t==='c'?'عميل (لك)':'مورد (عليك)'}</td><td>${f(bal(p))}</td></tr>`)}<tr><th>إجمالي المستحق لك</th><th></th><th>${f(c.reduce((a,p)=>a+bal(p),0))}</th></tr><tr><th>إجمالي المستحق عليك</th><th></th><th>${f(s.reduce((a,p)=>a+bal(p),0))}</th></tr></table>`;
 }
 /* الإعدادات */
+/* حجم العرض: يغيّره المدير من الإعدادات ويُحفظ على هذا الجهاز */
+const UZS=[80,85,90,95,100,105,110,115,120,125,130,140];
+function uzGet(){try{const v=+localStorage.getItem('uiZoom');if(UZS.includes(v))return v}catch(e){}return 110}
+function uzApply(v){document.documentElement.style.setProperty('--uz',v/100)}
+function uzSet(v){
+  if(!usr().a)return toast(NOP);
+  v=+v;if(!UZS.includes(v))return;
+  try{localStorage.setItem('uiZoom',v)}catch(e){toast('تعذر حفظ الحجم على هذا الجهاز')}
+  uzApply(v);const e=$('#uz');if(e)e.value=v;
+}
+function uzStep(d){const i=UZS.indexOf(uzGet())+d;if(UZS[i])uzSet(UZS[i])}
+function uzH(){
+  return `<div class="panel"><h3>حجم العرض</h3><div class="row"><button class="btn g" onclick="uzStep(-1)">− تصغير</button><select id="uz" style="width:auto" aria-label="حجم العرض" onchange="uzSet(this.value)">${UZS.map(v=>`<option value="${v}" ${v===uzGet()?'selected':''}>${v}%</option>`).join('')}</select><button class="btn g" onclick="uzStep(1)">+ تكبير</button><button class="btn g" onclick="uzSet(110)">الحجم الأساسي</button></div><small style="color:var(--mu)">يتغير فوراً ويُحفظ على هذا الجهاز فقط.</small></div>`;
+}
+uzApply(uzGet());
 function vSet(){
   if(!usr().a)return '<div class="panel empty">الإعدادات متاحة لمدير النظام فقط.</div>';
   const s=S(),G=[...new Set(PERMS.map(p=>p[2]))];
-  return `<div class="panel"><h3>بيانات المحل</h3><div class="grid"><input id="sn" value="${esc(s.name)}" placeholder="اسم المحل"><input id="sc" value="${esc(s.cur)}" placeholder="العملة"><input id="st" type="number" min="0" value="${s.tax}" placeholder="نسبة الضريبة ٪"></div><div class="grid" style="margin-top:10px"><input id="sph" value="${esc(s.ph||'')}" placeholder="هاتف المحل (يظهر في الفاتورة)"><input id="sad" value="${esc(s.ad||'')}" placeholder="عنوان المحل (يظهر في الفاتورة)"><input id="sft" value="${esc(s.ft||'')}" placeholder="عبارة أسفل الفاتورة (شكراً لتعاملكم معنا)"></div><label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input id="saa" type="checkbox" style="width:auto" ${s.aa===0?'':'checked'}> تسجيل حضور المستخدم تلقائياً عند أول فتح لحسابه في اليوم</label></div>
+  return `${uzH()}<div class="panel"><h3>بيانات المحل</h3><div class="grid"><input id="sn" value="${esc(s.name)}" placeholder="اسم المحل"><input id="sc" value="${esc(s.cur)}" placeholder="العملة"><input id="st" type="number" min="0" value="${s.tax}" placeholder="نسبة الضريبة ٪"></div><div class="grid" style="margin-top:10px"><input id="sph" value="${esc(s.ph||'')}" placeholder="هاتف المحل (يظهر في الفاتورة)"><input id="sad" value="${esc(s.ad||'')}" placeholder="عنوان المحل (يظهر في الفاتورة)"><input id="sft" value="${esc(s.ft||'')}" placeholder="عبارة أسفل الفاتورة (شكراً لتعاملكم معنا)"></div><label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input id="saa" type="checkbox" style="width:auto" ${s.aa===0?'':'checked'}> تسجيل حضور المستخدم تلقائياً عند أول فتح لحسابه في اليوم</label></div>
   <div class="panel"><h3>قوائم أسعار البيع (غيّر الأسماء كما تريد)</h3><div class="grid">${opts(s.pl,(n,i)=>`<input id="pl${i}" value="${esc(n)}">`)}</div></div>
   <div class="panel"><h3>المخازن / الفروع المحلية</h3><div class="grid">${opts(s.wh,(n,i)=>`<div class="row" style="margin:0"><input id="w${i}" value="${esc(n)}" style="flex:1"><span class="tag">${f(db.items.filter(x=>((x.s||[])[i]||0)>0).length)} صنف</span>${s.wh.length>1?`<button class="btn s d" onclick="delWh(${i})">${dl('w'+i)}</button>`:''}</div>`)}</div><button class="btn g" onclick="saveSet(1)">إضافة مخزن</button><p><small>عند حذف مخزن تُنقل أرصدته تلقائياً إلى مخزن آخر.</small></p></div>
   <div class="panel"><h3>فئات الأصناف</h3><div class="grid">${opts(allCats(),(c,i)=>`<div class="row" style="margin:0"><input id="cat_${i}" value="${esc(c)}" style="flex:1"><span class="tag">${f(db.items.filter(x=>x.cat===c).length)}</span><button class="btn s d" onclick="delCat(${i})">${dl('c'+i)}</button></div>`)}</div><div class="row"><input id="ncat" placeholder="فئة جديدة" style="flex:1"><button class="btn g" onclick="addCat()">إضافة فئة</button></div><p><small>تغيير اسم الفئة يطبَّق على أصنافها عند الحفظ. وعند حذفها تنتقل أصنافها إلى «أخرى».</small></p></div>
@@ -1982,7 +2095,7 @@ function delCat(i){
 }
 function wipe(k){
   if(!usr().a||!conf('wp'+k))return;
-  ({inv:()=>{db.inv=[]},cash:()=>{db.cash=[]},pt:()=>{db.pt=[];db.inv.forEach(v=>v.pt='');db.cash.forEach(c=>c.pt='')},items:()=>{db.items=[];SEL.clear();CNT=null},logs:()=>{db.xl=[];db.cl=[]},att:()=>{db.att=[]}})[k]();
+  ({inv:()=>{db.inv=[]},cash:()=>{db.cash=[]},pt:()=>{db.pt=[];db.inv.forEach(v=>v.pt='');db.cash.forEach(c=>c.pt='')},items:()=>{db.items=[];SEL.clear();cntDrop()},logs:()=>{db.xl=[];db.cl=[]},att:()=>{db.att=[]}})[k]();
   sv();toast('تم الحذف');render();
 }
 async function saveSet(a){
@@ -2419,22 +2532,34 @@ function aiAsk(){
   if(aiGo&&!aiPend.length){const g=aiGo;aiGo='';closeM();go(g);toast(r.say)}
 }
 /* الجرد */
-let CNT=null,cc='',cs='all';
+let CNT=null,cc='',cs='all',cntW=0;
+/* مسودة الجرد: تتحفظ على الجهاز أول بأول، ولا تغيّر المخزون إلا عند التطبيق */
+const cntKey=()=>'shopcnt:'+S().br.id;
+function cntSave(){try{localStorage.setItem(cntKey(),JSON.stringify({CNT,w:cntW,cc,cs,cnq,cnz,cfl,cfz}))}catch(e){toast('تعذر حفظ مسودة الجرد على هذا الجهاز')}}
+function cntLoad(){
+  try{const d=JSON.parse(localStorage.getItem(cntKey()));if(!d)return;
+    cc=d.cc||'';cs=d.cs||'all';cnq=d.cnq||'';cnz=!!d.cnz;cfl=d.cfl||'';cfz=!!d.cfz;
+    if(Array.isArray(d.CNT)&&S().wh[d.w]!==undefined){CNT=d.CNT;cntW=ws=d.w}}catch(e){}
+}
+function cntDrop(){CNT=null;cntSave()}
+function cntCancel(){if(!conf('cntx'))return;cntDrop();render()}
 const dif=r=>{if(r.act==='')return '';const d=+r.act-r.sys;return (d>0?'+':'')+f(d)};
 function vCnt(){
+  if(!CNT)cntLoad();
   if(CNT)CNT=CNT.filter(r=>item(r.id));
   const W=S().wh,L=(db.cl||[]).slice(-30).reverse();
   return `<div class="panel"><h3>سحب الأصناف للجرد</h3><div class="grid">
   ${W.length>1?`<select onchange="ws=+this.value">${opts(W,(n,i)=>`<option value="${i}" ${i==ws?'selected':''}>جرد مخزن: ${esc(n)}</option>`)}</select>`:''}
-  <select onchange="cc=this.value"><option value="">كل الفئات</option>${opts(allCats(),c=>`<option value="${esc(c)}" ${cc===c?'selected':''}>${esc(c)}</option>`)}</select>
-  <select onchange="cs=this.value"><option value="all" ${cs==='all'?'selected':''}>كل الأصناف</option><option value="low" ${cs==='low'?'selected':''}>الناقصة فقط</option></select>
-  <input placeholder="بحث بالاسم أو الكود (اختياري)" value="${esc(cnq)}" oninput="cnq=this.value" onkeydown="if(event.key==='Enter')cntPull()">
-  <label class="row" style="margin:0;gap:6px;white-space:nowrap;cursor:pointer"><input type="checkbox" style="width:auto;min-height:0" ${cnz?'checked':''} onchange="cnz=this.checked"> استبعاد الأصناف بدون رصيد</label>
+  <select onchange="cc=this.value;cntSave()"><option value="">كل الفئات</option>${opts(allCats(),c=>`<option value="${esc(c)}" ${cc===c?'selected':''}>${esc(c)}</option>`)}</select>
+  <select onchange="cs=this.value;cntSave()"><option value="all" ${cs==='all'?'selected':''}>كل الأصناف</option><option value="low" ${cs==='low'?'selected':''}>الناقصة فقط</option></select>
+  <input placeholder="بحث بالاسم أو الكود (اختياري)" value="${esc(cnq)}" oninput="cnq=this.value;cntSave()" onkeydown="if(event.key==='Enter')cntPull()">
+  <label class="row" style="margin:0;gap:6px;white-space:nowrap;cursor:pointer"><input type="checkbox" style="width:auto;min-height:0" ${cnz?'checked':''} onchange="cnz=this.checked;cntSave()"> استبعاد الأصناف بدون رصيد</label>
   <button class="btn" onclick="cntPull()">سحب الأصناف</button></div></div>
   <div id="cx">${cntUI()}</div>
   <div class="panel"><h3>سجل الجرد</h3>${L.length?`<div class="sc"><table><tr><th>التاريخ</th><th>المخزن</th><th>أصناف مجرودة</th><th>أصناف تغيّرت</th><th>عجز</th><th>زيادة</th><th>المستخدم</th><th></th></tr>${opts(L,x=>`<tr><td>${dtt(x.d)}</td><td>${esc(x.w)}</td><td>${f(x.n)}</td><td>${f(x.ch)}</td><td>${f(x.sh)}</td><td>${f(x.su)}</td><td>${esc(x.by)}</td><td style="white-space:nowrap">${x.rows&&x.id?`<button class="btn s g" onclick="cntView('${x.id}')">عرض</button> ${can('cnt')?`<button class="btn s" onclick="cntEdit('${x.id}')">تعديل</button>`:''}`:'<small style="color:var(--mu)">ملخص فقط</small>'}${x.log?' <span class="tag">معدّل</span>':''}</td></tr>`)}</table></div>`:'<div class="empty">لا يوجد جرد مسجّل بعد.</div>'}</div>`;
 }
 function cntPull(){
+  if(CNT&&CNT.some(r=>r.act!=='')&&!conf('cntp'))return toast('فيه جرد محفوظ. اضغط «سحب الأصناف» مرة تانية لو عايز تبدأ من جديد');
   let l=db.items.filter(i=>!cc||i.cat===cc);
   const tq=sQ(cnq);
   if(tq.t.length)l=sFind(l,tq,iF);
@@ -2443,26 +2568,26 @@ function cntPull(){
   if(cs==='low')l=l.filter(i=>stk(i)<=i.min);
   if(!l.length)return toast('لا توجد أصناف مطابقة للسحب');
   CNT=l.map(i=>({id:i.id,sys:(i.s||[])[ws]||0,act:''}));
-  $('#cx').innerHTML=cntUI();toast('تم سحب '+f(l.length)+' صنف للجرد');
+  cntW=ws;cntSave();$('#cx').innerHTML=cntUI();toast('تم سحب '+f(l.length)+' صنف للجرد');
 }
 function cntVis(r,Q){const i=item(r.id);Q=Q||sQ(cfl);return (!cfz||r.sys>0)&&(!Q.t.length||sM(iF(i),Q,false)>0)}
 function cntFlt(){const Q=sQ(cfl);document.querySelectorAll('#cx tr[data-i]').forEach(tr=>{tr.style.display=cntVis(CNT[+tr.dataset.i],Q)?'':'none'})}
 function cntUI(){
   if(!CNT)return '';
-  return `<div class="panel"><div class="row"><b>${f(CNT.length)} صنف — تم جرد <span id="cdn">${f(CNT.filter(r=>r.act!=='').length)}</span></b></div>
-  <div class="row" style="margin-bottom:8px"><input style="flex:1;min-width:200px" placeholder="فلتر داخل قائمة الجرد (اسم أو كود)" value="${esc(cfl)}" oninput="cfl=this.value;cntFlt()"><label class="row" style="margin:0;gap:6px;white-space:nowrap;cursor:pointer"><input type="checkbox" style="width:auto;min-height:0" ${cfz?'checked':''} onchange="cfz=this.checked;cntFlt()"> إخفاء الأصناف بدون رصيد</label></div>
+  return `<div class="panel"><div class="row">${S().wh.length>1?`<span class="tag">${esc(S().wh[cntW])}</span>`:''}<b>${f(CNT.length)} صنف — تم جرد <span id="cdn">${f(CNT.filter(r=>r.act!=='').length)}</span></b></div>
+  <div class="row" style="margin-bottom:8px"><input style="flex:1;min-width:200px" placeholder="فلتر داخل قائمة الجرد (اسم أو كود)" value="${esc(cfl)}" oninput="cfl=this.value;cntSave();cntFlt()"><label class="row" style="margin:0;gap:6px;white-space:nowrap;cursor:pointer"><input type="checkbox" style="width:auto;min-height:0" ${cfz?'checked':''} onchange="cfz=this.checked;cntSave();cntFlt()"> إخفاء الأصناف بدون رصيد</label></div>
   <input id="cb" placeholder="امسح الباركود للعدّ (كل مسحة = قطعة) ثم Enter" onkeydown="if(event.key==='Enter'){cntScan(this.value);this.value=''}" style="margin-bottom:8px">
-  <div class="sc"><table><tr><th>الصنف</th><th>الكود</th><th>رصيد النظام</th><th>الجرد الفعلي</th><th>الفرق</th></tr>${opts(CNT,(r,k)=>{const i=item(r.id);return `<tr data-i="${k}" style="${cntVis(r)?'':'display:none'}"><td>${esc(i.name)}</td><td>${esc(i.code)}</td><td>${f(r.sys)}</td><td><input class="ie" type="number" min="0" id="ca${k}" value="${r.act}" oninput="cntSet(${k},this.value)"></td><td id="cd${k}">${dif(r)}</td></tr>`})}</table></div>
-  <div class="row" style="margin-top:10px"><button class="btn" onclick="cntApply()">تطبيق الجرد على المخزون</button><button class="btn g" onclick="cntPrint(0)">طباعة ورقة الجرد</button><button class="btn g" onclick="cntPrint(1)">طباعة النتيجة</button><button class="btn d" onclick="CNT=null;$('#cx').innerHTML=''">إلغاء</button></div></div>`;
+  <div class="sc"><table><tr><th>الصنف</th><th>الكود</th><th>رصيد النظام</th><th>الجرد الفعلي</th><th>الفرق</th></tr>${opts(CNT,(r,k)=>{const i=item(r.id);return `<tr data-i="${k}" style="${cntVis(r)?'':'display:none'}"><td>${esc(i.name)}</td><td>${esc(i.code)}</td><td>${f(r.sys)}${((i.s||[])[cntW]||0)!==r.sys?`<br><span class="tag out">الرصيد دلوقتي ${f((i.s||[])[cntW]||0)}</span>`:''}</td><td><input class="ie" type="number" min="0" id="ca${k}" value="${r.act}" oninput="cntSet(${k},this.value)"></td><td id="cd${k}">${dif(r)}</td></tr>`})}</table></div>
+  <div class="row" style="margin-top:10px"><button class="btn" onclick="cntApply()">تطبيق الجرد على المخزون</button><button class="btn g" onclick="cntPrint(0)">طباعة ورقة الجرد</button><button class="btn g" onclick="cntPrint(1)">طباعة النتيجة</button><button class="btn d" onclick="cntCancel()">${pk==='cntx'?'تأكيد مسح الجرد؟':'إلغاء'}</button></div></div>`;
 }
-function cntSet(k,v){CNT[k].act=v===''?'':Math.max(0,+v||0);$('#cd'+k).textContent=dif(CNT[k]);$('#cdn').textContent=f(CNT.filter(r=>r.act!=='').length)}
+function cntSet(k,v){CNT[k].act=v===''?'':Math.max(0,+v||0);$('#cd'+k).textContent=dif(CNT[k]);$('#cdn').textContent=f(CNT.filter(r=>r.act!=='').length);cntSave()}
 function cntScan(c){
   c=c.trim();const k=CNT.findIndex(r=>{const i=item(r.id);return c&&i.code===c});
   if(k<0)return toast('الصنف غير موجود في قائمة الجرد');
   CNT[k].act=(+CNT[k].act||0)+1;$('#ca'+k).value=CNT[k].act;cntSet(k,CNT[k].act);$('#ca'+k).scrollIntoView({block:'center'});
 }
 function cntPrint(res){
-  const W=S().wh[ws];
+  const W=S().wh[cntW];
   prtDoc((res?'نتيجة جرد — ':'ورقة جرد — ')+W,`<table><tr><th>الصنف</th><th>الكود</th><th>رصيد النظام</th><th>الجرد الفعلي</th><th>${res?'الفرق':'ملاحظات'}</th></tr>${opts(CNT,r=>{const i=item(r.id);return `<tr><td>${esc(i.name)}</td><td>${esc(i.code)}</td><td>${f(r.sys)}</td><td style="min-width:90px">${res?f(r.act):'&nbsp;'}</td><td style="min-width:90px">${res?dif(r):'&nbsp;'}</td></tr>`})}</table>`);
 }
 /* عرض وتعديل جرد سابق */
@@ -2518,9 +2643,9 @@ function cntApply(){if(!(can('cnt')))return toast(NOP);
   const R=CNT.filter(r=>r.act!=='');
   if(!R.length)return toast('أدخل الجرد الفعلي لصنف واحد على الأقل');
   let sh=0,su=0,ch=0;const rows=[];
-  R.forEach(r=>{const i=item(r.id);i.s=i.s||[];const bf=i.s[ws]||0,d=r.act-bf;if(d<0)sh-=d;if(d>0)su+=d;if(d)ch++;rows.push({id:i.id,n:i.name,k:i.code||'',sys:bf,act:r.act});i.s[ws]=r.act});
-  db.cl=db.cl||[];db.cl.push({id:uid(),d:Date.now(),w:S().wh[ws],wi:ws,n:R.length,ch,sh,su,by:usr().n,rows});
-  CNT=null;sv();toast('تم تطبيق الجرد على المخزون');render();
+  R.forEach(r=>{const i=item(r.id);i.s=i.s||[];const bf=i.s[cntW]||0,d=r.act-bf;if(d<0)sh-=d;if(d>0)su+=d;if(d)ch++;rows.push({id:i.id,n:i.name,k:i.code||'',sys:bf,act:r.act});i.s[cntW]=r.act});
+  db.cl=db.cl||[];db.cl.push({id:uid(),d:Date.now(),w:S().wh[cntW],wi:cntW,n:R.length,ch,sh,su,by:usr().n,rows});
+  cntDrop();sv();toast('تم تطبيق الجرد على المخزون');render();
 }
 
 /* تحديد الأصناف وتعديل/حذف جماعي */
@@ -3326,6 +3451,77 @@ function delSal(id){
   if(payf&&payf.id===id)payf=null;
   sv();toast('تم حذف السداد والمصروف المرتبط به');render();
 }
+/* سداد الراتب لكل شغلانة (مشروع) لكل فني */
+const tpo=new Set();
+const pjKey=e=>e.pid||('np:'+(e.pn||''));
+const pjPaid=(tid,ym,k)=>mny(dbA('sal').filter(x=>x.k==='t'&&x.uid===tid&&x.per===ym&&x.pj===k).reduce((a,x)=>a+(+x.a||0),0));
+const pjDr={};
+const isShop=k=>k.startsWith('np:');
+const pjDays=(tid,ym,k)=>dbA('sal').filter(x=>x.k==='t'&&x.uid===tid&&x.per===ym&&x.pj===k).reduce((a,x)=>a+(+x.dn||0),0);
+function pjIn(e){
+  const d=pjDr[e.dataset.key]=pjDr[e.dataset.key]||{n:'',a:''};d[e.dataset.f]=e.value;
+  if(e.dataset.f==='n'){d.a=+e.value>0?String(mny(Math.min(+e.value*+e.dataset.w,+e.dataset.max))):'';e.parentNode.querySelector('[data-f="a"]').value=d.a}
+}
+function pjShop(x,k,left,done){
+  const R=x.rows.filter(e=>pjKey(e)===k),all=R.reduce((a,e)=>a+(+e.days||0),0),w=all?R.reduce((a,e)=>a+(+e.days||0)*(+e.wage||0),0)/all:0;
+  const key=x.t.id+x.ym+k,v=pjDr[key]||{n:'',a:''},dn=pjDays(x.t.id,x.ym,k),d=`data-key="${esc(key)}" data-w="${w}" data-max="${left}"`,iw='style="width:90px"';
+  return `<span style="display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center"><input type="number" min="0" step="0.5" placeholder="أيام" aria-label="عدد الأيام" ${iw} ${d} data-f="n" value="${esc(v.n)}" oninput="pjIn(this)"><input type="number" min="0" step="any" placeholder="المبلغ" aria-label="المبلغ" ${iw} ${d} data-f="a" value="${esc(v.a)}" oninput="pjIn(this)"><button class="btn s" data-t="${x.t.id}" data-k="${esc(k)}" onclick="payPj(this)">${pk==='pp'+x.t.id+k?'تأكيد السداد؟':'سداد'}</button></span><br><small>${done>0?'اتدفع '+m(done)+(dn?' ('+f(dn)+' يوم)':'')+' — ':''}الباقي ${m(left)}</small>`;
+}
+function pjCell(x,k,amt){
+  const done=pjPaid(x.t.id,x.ym,k),left=mny(Math.min(amt-done,x.rem)),d=`data-t="${x.t.id}" data-k="${esc(k)}"`,c=a=>pk===a+x.t.id+k;
+  const undo=done>0?` <button class="btn s g" ${d} onclick="unpayPj(this)">${c('pu')?'تأكيد الإلغاء؟':'إلغاء السداد'}</button>`:'';
+  if(amt<=0)return '—';
+  if(done>=amt)return '<span class="tag">✓ مسدد</span>'+undo;
+  if(x.rem<=0)return '<span class="tag">✓ مسدد ضمن راتب الشهر</span>'+undo;
+  if(isShop(k))return pjShop(x,k,left,done)+undo;
+  return `<span class="tag out">${done>0?'مسدد جزئياً '+m(done):'غير مسدد'}</span> <button class="btn s" ${d} onclick="payPj(this)">${c('pp')?'تأكيد سداد '+m(left)+'؟':'سداد '+m(left)}</button>${undo}`;
+}
+function payPj(b){
+  if(!usr().a)return;
+  const tid=b.dataset.t,k=b.dataset.k,ym=tym||ymd(new Date()).slice(0,7),x=techCalc(ym).find(r=>r.t.id===tid);if(!x)return;
+  const R=x.rows.filter(e=>pjKey(e)===k);if(!R.length)return;
+  const amt=mny(R.reduce((a,e)=>a+(+e.days||0)*(+e.wage||0),0)),left=mny(Math.min(amt-pjPaid(tid,ym,k),x.rem)),v=isShop(k)?pjDr[tid+ym+k]||{}:null,a=v?mny(+v.a||0):left,dn=v?Math.max(0,+v.n||0):0;
+  tpo.add(tid);if(left<=0)return;
+  if(a<=0)return toast('اكتب عدد الأيام أو المبلغ');
+  if(a>left)return toast('المبلغ أكبر من الباقي: '+m(left));
+  if(!conf('pp'+tid+k))return;
+  delete pjDr[tid+ym+k];
+  const id=uid(),xid=uid(),date=new Date().toISOString(),note=R[0].pn||'في المحل';
+  dbA('sal').push({id,k:'t',uid:tid,name:x.t.n,per:ym,pj:k,dn,a,m:'cash',date,note,by:whoN(),xid});
+  dbA('cash').push({id:xid,date,k:'x',a,in:false,m:'cash',pt:'',cat:'رواتب وأجور',note:'سداد راتب '+x.t.n+' — '+ivLab(ym)+' — '+note,by:whoN(),sal:id});
+  sv();toast('تم تسجيل السداد وإضافته للمصروفات');render();
+}
+function unpayPj(b){
+  if(!usr().a)return;
+  const tid=b.dataset.t,k=b.dataset.k,ym=tym||ymd(new Date()).slice(0,7);
+  tpo.add(tid);if(!conf('pu'+tid+k))return;
+  const ids=dbA('sal').filter(x=>x.k==='t'&&x.uid===tid&&x.per===ym&&x.pj===k).map(x=>x.id);
+  db.cash=dbA('cash').filter(c=>!ids.includes(c.sal));db.sal=dbA('sal').filter(x=>!ids.includes(x.id));
+  payf=null;sv();toast('تم إلغاء سداد هذه الشغلانة');render();
+}
+/* بحث: الفني اشتغل إمتى وفين (كل الشهور) */
+let tsT='',tsQ='',ts1='',ts2='';
+function tsRes(){
+  if(!tsT&&!tsQ.trim()&&!ts1&&!ts2)return '<div class="empty">اختر فني أو اكتب اسم مشروع أو حدّد فترة لعرض النتائج.</div>';
+  const [a,b]=ts1&&ts2&&ts1>ts2?[ts2,ts1]:[ts1,ts2],Q=sQ(tsQ);
+  let L=dbA('ta').filter(e=>(!tsT||e.tid===tsT)&&(!a||(e.date||'')>=a)&&(!b||(e.date||'')<=b));
+  if(Q.t.length)L=sFind(L,Q,e=>[[e.tn,3],[e.pn||'في المحل',3],[e.note,1]]);
+  L=L.slice().sort((x,y)=>(y.date||'').localeCompare(x.date||''));
+  if(!L.length)return '<div class="empty">لا توجد نتائج.</div>';
+  const M={},st=e=>{
+    const ym=(e.date||'').slice(0,7),k=pjKey(e),C=M[ym]=M[ym]||techCalc(ym),x=C.find(r=>r.t.id===e.tid);if(!x)return '—';
+    const amt=mny(x.rows.filter(r=>pjKey(r)===k).reduce((s,r)=>s+(+r.days||0)*(+r.wage||0),0)),done=pjPaid(e.tid,ym,k);
+    if(amt<=0)return '—';
+    return done>=amt||x.rem<=0?'<span class="tag">✓ مسدد</span>':`<span class="tag out">${done>0?'جزئي':'غير مسدد'}</span>`};
+  const days=L.reduce((s,e)=>s+(+e.days||0),0),sum=mny(L.reduce((s,e)=>s+(+e.days||0)*(+e.wage||0),0));
+  return `<div class="row" style="margin-bottom:6px"><b>أيام العمل: ${f(days)}</b><b>المشاريع: ${f(new Set(L.filter(e=>e.pid||e.pn).map(pjKey)).size)}</b><b>المبلغ: ${m(sum)}</b></div><div class="sc"><table><tr><th>التاريخ</th><th>الفني</th><th>المشروع</th><th>الدور</th><th>الأيام</th><th>المبلغ</th><th>السداد</th></tr>${opts(L,e=>`<tr><td>${dt(e.date)}</td><td>${esc(e.tn||'—')}</td><td>${esc(e.pn||'في المحل')}</td><td>${ROLE[e.role]||''}</td><td>${f(e.days)}</td><td>${m(mny((+e.days||0)*(+e.wage||0)))}</td><td>${st(e)}</td></tr>`)}</table></div>`;
+}
+function tsRef(){const e=$('#tsr');if(e)e.innerHTML=tsRes()}
+function tsClear(){tsT=tsQ=ts1=ts2='';render()}
+function tsH(){
+  const lb='display:grid;gap:2px;font-size:12px;color:var(--mu)';
+  return `<div class="panel"><h3>بحث: مين اشتغل إمتى وفين</h3><div class="grid"><label style="${lb}">الفني<select onchange="tsT=this.value;tsRef()"><option value="">كل الفنيين</option>${opts(dbA('tech'),t=>`<option value="${t.id}" ${tsT===t.id?'selected':''}>${esc(t.n)}</option>`)}</select></label><label style="${lb}">المشروع أو كلمة بحث<input value="${esc(tsQ)}" placeholder="اسم المشروع أو الفني" oninput="tsQ=this.value;tsRef()"></label><label style="${lb}">من<input type="date" value="${esc(ts1)}" onchange="ts1=this.value;tsRef()"></label><label style="${lb}">إلى<input type="date" value="${esc(ts2)}" onchange="ts2=this.value;tsRef()"></label><button class="btn g" onclick="tsClear()">مسح البحث</button></div><div id="tsr">${tsRes()}</div></div>`;
+}
 function salLog(k,ym){
   const L=dbA('sal').filter(x=>x.k===k&&x.per===ym).sort((a,b)=>new Date(b.date)-new Date(a.date));
   const tt=`<b style="display:block;margin:12px 0 6px">مدفوعات المرتبات — ${ivLab(ym)}</b>`;
@@ -3336,7 +3532,7 @@ function salLog(k,ym){
 function techToday(){
   if(!usr().a)return '';
   const td=ymd(new Date()),E=dbA('ta').filter(e=>e.date===td);
-  return `<div class="panel"><h3>حضور الفنيين اليوم</h3>${E.length?`<div class="sc"><table><tr><th>الفني</th><th>المشروع</th><th>الدور</th><th>الأيام</th></tr>${opts(E,e=>`<tr><td>${esc(e.tn||'—')}</td><td>${esc(e.pn||'بدون مشروع')}</td><td>${ROLE[e.role]||''}</td><td>${f(e.days)}</td></tr>`)}</table></div>`:'<div class="empty">لا يوجد فنيون مسجّلون اليوم. يُسجَّل الفنيان تلقائياً عند إضافة مشروع جديد.</div>'}<div class="row" style="margin-top:8px"><button class="btn s g" onclick="go('tech')">إدارة الفنيين وسداد رواتبهم ←</button></div></div>`;
+  return `<div class="panel"><h3>حضور الفنيين اليوم</h3>${E.length?`<div class="sc"><table><tr><th>الفني</th><th>المشروع</th><th>الدور</th><th>الأيام</th></tr>${opts(E,e=>`<tr><td>${esc(e.tn||'—')}</td><td>${esc(e.pn||'في المحل')}</td><td>${ROLE[e.role]||''}</td><td>${f(e.days)}</td></tr>`)}</table></div>`:'<div class="empty">لا يوجد فنيون مسجّلون اليوم. يُسجَّل الفنيان تلقائياً عند إضافة مشروع جديد.</div>'}<div class="row" style="margin-top:8px"><button class="btn s g" onclick="go('tech')">إدارة الفنيين وسداد رواتبهم ←</button></div></div>`;
 }
 /* --- صفحة الفنيين والرواتب --- */
 function techTbl(R,acts){
@@ -3354,20 +3550,20 @@ function vTech(){
   const AE=tae?dbA('ta').find(x=>x.id===tae):null;if(tae&&!AE)tae='';
   const R=techCalc(ym),E=dbA('ta').filter(e=>(e.date||'').slice(0,7)===ym).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
   const totD=R.reduce((a,x)=>a+x.due,0),totP=R.reduce((a,x)=>a+x.paid,0);
-  const gp=rows=>{const g={};rows.forEach(e=>{const k=e.pid||('np:'+(e.pn||''));const o=g[k]=g[k]||{n:e.pn||'بدون مشروع',days:0,amt:0,roles:new Set()};o.days+=+e.days||0;o.amt+=(+e.days||0)*(+e.wage||0);o.roles.add(ROLE[e.role]||'')});return Object.values(g)};
+  const gp=rows=>{const g={};rows.forEach(e=>{const k=pjKey(e);const o=g[k]=g[k]||{k,n:e.pn||'في المحل',days:0,amt:0,roles:new Set()};o.days+=+e.days||0;o.amt+=(+e.days||0)*(+e.wage||0);o.roles.add(ROLE[e.role]||'')});return Object.values(g)};
   const lb='display:grid;gap:2px;font-size:12px;color:var(--mu)';
   const tOpts=opts(TC.filter(t=>!t.off||(AE&&AE.tid===t.id)),t=>`<option value="${t.id}" ${(AE?AE.tid:'')===t.id?'selected':''}>${esc(t.n)}</option>`);
   const firstW=AE?AE.wage:((TC.find(t=>!t.off)||{}).wage||'');
-  return `${payf&&payf.k==='t'?payForm():''}
+  return `${payf&&payf.k==='t'?payForm():''}${tsH()}
   <div id="tcf" class="panel"><h3>${TE?'تعديل فني':'إضافة فني'}</h3><div class="grid"><input id="tc_n" placeholder="اسم الفني" value="${TE?esc(TE.n):''}"><input id="tc_p" placeholder="الهاتف (اختياري)" value="${TE?esc(TE.ph||''):''}"><input id="tc_w" type="number" min="0" step="any" placeholder="اليومية" value="${TE?TE.wage||'':''}"></div><button class="btn" onclick="saveTech()">${TE?'حفظ التعديل':'إضافة الفني'}</button>${TE?' <button class="btn g" onclick="tce=\'\';render()">إلغاء</button>':''}
   ${TC.length?`<div class="sc" style="margin-top:10px"><table><tr><th>الفني</th><th>الهاتف</th><th>اليومية</th><th>الحالة</th><th></th></tr>${opts(TC,t=>`<tr><td>${esc(t.n)}</td><td>${esc(t.ph||'')}</td><td>${m(t.wage||0)}</td><td>${t.off?'موقوف':'نشط'}</td><td style="white-space:nowrap"><button class="btn s g" onclick="editTech('${t.id}')">تعديل</button> <button class="btn s g" onclick="toggleTech('${t.id}')">${t.off?'تفعيل':'إيقاف'}</button> <button class="btn s d" onclick="delTech('${t.id}')">${dl('tc'+t.id)}</button></td></tr>`)}</table></div>`:'<div class="empty" style="margin-top:8px">لا يوجد فنيون بعد. أضف الفنيين وحدّد يومية كل فني، ثم اختر المسئول والمساعد عند إضافة أي مشروع.</div>'}</div>
-  ${TC.some(t=>!t.off)?`<div id="taf" class="panel"><h3>${AE?'تعديل حضور فني':'إضافة حضور فني (يدوي)'}</h3><small style="color:var(--mu);display:block;margin-bottom:8px">حضور المشروعات يُسجَّل تلقائياً عند إضافة المشروع. استخدم هذا النموذج لأيام عمل إضافية أو بدون مشروع.</small><div class="grid"><label style="${lb}">الفني<select id="tf_t" onchange="tfW()">${tOpts}</select></label><label style="${lb}">التاريخ<input id="tf_d" type="date" value="${AE?esc(AE.date):ymd(new Date())}"></label><label style="${lb}">عدد الأيام<input id="tf_n" type="number" min="0.5" step="0.5" value="${AE?AE.days:1}"></label><label style="${lb}">المشروع<select id="tf_p"><option value="">بدون مشروع</option>${opts((db.pj||[]).slice().reverse().slice(0,60),p=>`<option value="${p.id}" ${AE&&AE.pid===p.id?'selected':''}>${esc(p.name)}</option>`)}</select></label><label style="${lb}">اليومية<input id="tf_w" type="number" min="0" step="any" value="${firstW}"></label><label style="${lb}">ملاحظة<input id="tf_o" value="${AE?esc(AE.note||''):''}"></label></div><button class="btn" onclick="saveTA()">${AE?'حفظ التعديل':'إضافة الحضور'}</button>${AE?' <button class="btn g" onclick="tae=\'\';render()">إلغاء</button>':''}</div>`:''}
+  ${TC.some(t=>!t.off)?`<div id="taf" class="panel"><h3>${AE?'تعديل حضور فني':'إضافة حضور فني (يدوي)'}</h3><small style="color:var(--mu);display:block;margin-bottom:8px">حضور المشروعات يُسجَّل تلقائياً عند إضافة المشروع. استخدم هذا النموذج لأيام عمل إضافية أو في المحل.</small><div class="grid"><label style="${lb}">الفني<select id="tf_t" onchange="tfW()">${tOpts}</select></label><label style="${lb}">التاريخ<input id="tf_d" type="date" value="${AE?esc(AE.date):ymd(new Date())}"></label><label style="${lb}">عدد الأيام<input id="tf_n" type="number" min="0.5" step="0.5" value="${AE?AE.days:1}"></label><label style="${lb}">المشروع<select id="tf_p"><option value="">في المحل</option>${opts((db.pj||[]).slice().reverse().slice(0,60),p=>`<option value="${p.id}" ${AE&&AE.pid===p.id?'selected':''}>${esc(p.name)}</option>`)}</select></label><label style="${lb}">اليومية<input id="tf_w" type="number" min="0" step="any" value="${firstW}"></label><label style="${lb}">ملاحظة<input id="tf_o" value="${AE?esc(AE.note||''):''}"></label></div><button class="btn" onclick="saveTA()">${AE?'حفظ التعديل':'إضافة الحضور'}</button>${AE?' <button class="btn g" onclick="tae=\'\';render()">إلغاء</button>':''}</div>`:''}
   <div class="panel"><h3>رواتب الفنيين — تجميع المشاريع</h3><div class="row" style="margin-bottom:10px"><label>الشهر: <input type="month" value="${ym}" onchange="tym=this.value||'';render()" style="width:auto"></label><button class="btn g" onclick="prtTech()">طباعة الكشف</button></div>
   <div class="cards" style="margin-bottom:10px"><div class="card"><span>إجمالي المستحق — ${ivLab(ym)}</span><b>${m(mny(totD))}</b></div><div class="card"><span>المستلم</span><b>${m(mny(totP))}</b></div><div class="card"><span>المتبقي</span><b>${m(mny(totD-totP))}</b></div></div>
   ${R.length?techTbl(R,1):'<div class="empty">لا يوجد فنيون.</div>'}
-  ${R.filter(x=>x.rows.length).map(x=>`<details style="margin-top:8px"><summary><b>${esc(x.t.n)}</b> — تجميع المشاريع (${f(gp(x.rows).length)})</summary><div class="sc"><table><tr><th>المشروع</th><th>الدور</th><th>الأيام</th><th>المبلغ</th></tr>${opts(gp(x.rows),g=>`<tr><td>${esc(g.n)}</td><td>${[...g.roles].filter(Boolean).join('، ')}</td><td>${f(g.days)}</td><td>${m(mny(g.amt))}</td></tr>`)}</table></div></details>`).join('')}
+  ${R.filter(x=>x.rows.length).map(x=>`<details style="margin-top:8px" ${tpo.has(x.t.id)?'open':''} ontoggle="this.open?tpo.add('${x.t.id}'):tpo.delete('${x.t.id}')"><summary><b>${esc(x.t.n)}</b> — تجميع المشاريع (${f(gp(x.rows).length)})</summary><div class="sc"><table><tr><th>المشروع</th><th>الدور</th><th>الأيام</th><th>المبلغ</th><th>سداد الراتب</th></tr>${opts(gp(x.rows),g=>`<tr><td>${esc(g.n)}</td><td>${[...g.roles].filter(Boolean).join('، ')}</td><td>${f(g.days)}</td><td>${m(mny(g.amt))}</td><td>${pjCell(x,g.k,mny(g.amt))}</td></tr>`)}</table></div></details>`).join('')}
   ${salLog('t',ym)}</div>
-  <div class="panel"><h3>سجل حضور الفنيين — ${ivLab(ym)}</h3>${E.length?`<div class="sc"><table><tr><th>التاريخ</th><th>الفني</th><th>المشروع</th><th>الدور</th><th>الأيام</th><th>اليومية</th><th>المبلغ</th><th>ملاحظة</th><th></th></tr>${opts(E,e=>`<tr><td>${dt(e.date)}</td><td>${esc(e.tn||'—')}</td><td>${esc(e.pn||'بدون مشروع')}</td><td>${ROLE[e.role]||''}</td><td>${f(e.days)}</td><td>${m(e.wage||0)}</td><td>${m(mny((+e.days||0)*(+e.wage||0)))}</td><td>${esc(e.note||'')}</td><td style="white-space:nowrap"><button class="btn s g" onclick="editTA('${e.id}')">تعديل</button> <button class="btn s d" onclick="delTA('${e.id}')">${dl('ta'+e.id)}</button></td></tr>`)}</table></div>`:'<div class="empty">لا يوجد حضور مسجّل في هذا الشهر.</div>'}</div>`;
+  <div class="panel"><h3>سجل حضور الفنيين — ${ivLab(ym)}</h3>${E.length?`<div class="sc"><table><tr><th>التاريخ</th><th>الفني</th><th>المشروع</th><th>الدور</th><th>الأيام</th><th>اليومية</th><th>المبلغ</th><th>ملاحظة</th><th></th></tr>${opts(E,e=>`<tr><td>${dt(e.date)}</td><td>${esc(e.tn||'—')}</td><td>${esc(e.pn||'في المحل')}</td><td>${ROLE[e.role]||''}</td><td>${f(e.days)}</td><td>${m(e.wage||0)}</td><td>${m(mny((+e.days||0)*(+e.wage||0)))}</td><td>${esc(e.note||'')}</td><td style="white-space:nowrap"><button class="btn s g" onclick="editTA('${e.id}')">تعديل</button> <button class="btn s d" onclick="delTA('${e.id}')">${dl('ta'+e.id)}</button></td></tr>`)}</table></div>`:'<div class="empty">لا يوجد حضور مسجّل في هذا الشهر.</div>'}</div>`;
 }
 function prtAtt(){
   const L=attSessions(),sm=attSum(L),nm=au?((S().us.find(x=>x.id===au)||{}).n||''):'كل المستخدمين';
